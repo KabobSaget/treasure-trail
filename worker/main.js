@@ -190,6 +190,7 @@ function validate(s) {
   for (const f of ['title', 'description', 'items']) {
     if (hasLink(s[f])) return 'Please leave out web links.';
     if (hasEmail(s[f])) return 'Please leave out email addresses. Shoppers will come to the address you posted.';
+    if (/\(?\b\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b/.test(s[f])) return 'Please leave out phone numbers. Shoppers will come to the address you posted.';
   }
   return '';
 }

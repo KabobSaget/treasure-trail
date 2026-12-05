@@ -23,9 +23,13 @@ Treasure Trail is a Pixel Peak Tools project. We want it to be a friendly, welco
 
 Treasure Trail is built for families, so please keep comments suitable for all ages. Don't post the addresses of private sales or sellers in public comments; link to the original listing instead.
 
+## Posting sales
+
+Sales posted on Treasure Trail must follow the [posting rules](https://treasuretrail.pixelpeaktools.com/post.html#rules): real sales you're hosting, family-friendly wording, and no prohibited items, ads or other people's personal information. Use the 🚩 button on a listing to report one that breaks them.
+
 ## Scope
 
-This code applies in all project spaces: issues, pull requests, discussions, comments on the contact page, commit messages, code comments and email sent to project addresses. It also applies when someone represents the project in public.
+This code applies in all project spaces: sales posted on Treasure Trail, issues, pull requests, discussions, comments on the contact page, commit messages, code comments and email sent to project addresses. It also applies when someone represents the project in public.
 
 ## Reporting a concern
 

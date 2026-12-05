@@ -20,7 +20,8 @@
 
 Estate sales and garage sales are listed on lots of different websites, and planning a Saturday morning around them usually means juggling tabs, addresses and a crumpled list. Treasure Trail puts it all in one friendly place.
 
-- **One search, every major listing site.** Enter a ZIP code or a city and state, and Treasure Trail opens the right page on each trusted listing site for your area.
+- **Live sales posted right here.** Hosts post their sales free on Treasure Trail, and shoppers see them instantly on the map and in search, sorted by date and distance.
+- **One search, every major listing site.** Enter a ZIP code or a city and state, and Treasure Trail also opens the right page on each trusted listing site for your area.
 - **A trail you can drive.** Save the sales you like, see them on a map, and get directions or one route with every stop.
 - **Fun for the family.** A treasure-hunt bingo card for kids, a budget tracker for grown-ups, and a packing checklist.
 - **Private.** There's no account or sign-up. Your trail, budget and checklist stay in your own browser.
@@ -29,6 +30,9 @@ Estate sales and garage sales are listed on lots of different websites, and plan
 
 | | |
 |---|---|
+| **Posted on Treasure Trail** | Live list and map pins of sales posted within 10, 25 or 50 miles, with one-tap "Add to my trail", directions, shareable links and reporting |
+| **Post a sale** | Free, no account: name, address, dates (up to 7 days), hours, top items and description. Removed automatically after the sale ends |
+| **Seller link** | Each host gets a private link to check or remove their sale early |
 | **Find sales** | Opens your area's listings on EstateSales.NET, Gsalr, Yard Sale Search, Garage Sale Finder and Craigslist, with the best match first for estate or garage sales |
 | **Use my location** | Fills in your ZIP code, city and state from your device's location (with your permission) |
 | **My Sale Trail** | Save sales with the address, date, hours, must-see items and listing link |
@@ -74,7 +78,7 @@ Treasure Trail is a Progressive Web App, so it installs straight from the websit
 
 ## Where the information comes from
 
-Treasure Trail doesn't copy, store or sell listings. It links to each site's own listing pages, so you always see the latest details straight from the source. Always confirm dates, hours and addresses on the original listing before you go.
+Sales marked **Posted on Treasure Trail** are shared by their hosts through the app's own free posting form. For other listing sites, Treasure Trail links to each site's own pages and doesn't copy, store or sell their listings, because their terms don't allow it. Always confirm dates, hours and addresses before you go.
 
 | Source | Used for |
 |---|---|
@@ -100,17 +104,21 @@ Use the [contact page](https://treasuretrail.pixelpeaktools.com/contact.html) to
 |---|---|
 | `index.html` | The whole app: one self-contained page |
 | `contact.html` | Contact page: private message form and public comments |
+| `post.html`, `manage.html` | Post a sale, and the seller page for removing one |
+| `privacy.html` | What the app collects and how long it's kept |
+| `site.css` | Shared styles for the smaller pages |
+| `worker/` | The Treasure Trail API: a Cloudflare Worker (`main.js`) and its D1 database tables (`schema.sql`) |
 | `icons/`, `favicon.ico` | App icons for browsers, Android, iOS and desktop, plus the link-preview image |
 | `manifest.webmanifest`, `sw.js` | What makes the site installable and work offline |
 | `scripts/check-links.mjs` | The weekly listing-link check |
 | `.github/dependabot.yml` | Keeps the GitHub Actions used by this repository up to date |
 | `docs/screenshots/` | The pictures in this README |
 
-The app is a static site hosted on GitHub Pages. It can be hosted anywhere that serves files over HTTPS.
+The app is a static site hosted on GitHub Pages. Posted sales are stored by the Treasure Trail API at `treasuretrail-api.pixelpeaktools.com`, a Cloudflare Worker with a D1 database. It checks posts with Cloudflare Turnstile, limits each visitor to 3 posts a day, emails the owner about each new post and report (with a one-click hide link), hides a listing after 3 reports, and deletes sales two days after they end.
 
 ## Built with
 
-[Leaflet](https://leafletjs.com/) for the map, [OpenStreetMap](https://www.openstreetmap.org/) map data, and the [Fredoka](https://fonts.google.com/specimen/Fredoka) and [Nunito](https://fonts.google.com/specimen/Nunito) fonts.
+[Leaflet](https://leafletjs.com/) for the map, [Cloudflare Workers, D1 and Turnstile](https://developers.cloudflare.com/) for posted sales, [OpenStreetMap](https://www.openstreetmap.org/) map data, and the [Fredoka](https://fonts.google.com/specimen/Fredoka) and [Nunito](https://fonts.google.com/specimen/Nunito) fonts.
 
 ---
 

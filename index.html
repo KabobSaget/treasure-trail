@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-N/TpcqV1OZmSW40q5lkGr7/huxi4YRQzB9PkOW+4NnM=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.zippopotam.us https://nominatim.openstreetmap.org https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-kaH4sMQltLN4DFWe21x90I/eQHjq8S6+pn6zWI/n6aY=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://treasuretrail-api.pixelpeaktools.com https://api.zippopotam.us https://nominatim.openstreetmap.org https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Treasure Trail – Estate &amp; Garage Sale Finder</title>
 <meta name="description" content="Find estate sales, garage sales and yard sales near you, plan a route, and make sale day fun for the whole family.">
@@ -71,7 +71,7 @@ label{font-weight:700;font-size:14px;display:block;margin-bottom:4px}
   <div class="wrap">
     <a class="logo" href="#find">🧭 Treasure Trail</a>
     <nav class="nav" aria-label="Sections">
-      <a href="#find">🔍 Find</a><a href="#trail">🗺️ My Trail</a><a href="#fun">🎉 Fun Zone</a><a href="#tips">💡 Tips</a><a href="contact.html">✉️ Contact</a>
+      <a href="#find">🔍 Find</a><a href="#trail">🗺️ My Trail</a><a href="#fun">🎉 Fun Zone</a><a href="#tips">💡 Tips</a><a href="post.html">📣 Post a sale</a><a href="contact.html">✉️ Contact</a>
     </nav>
   </div>
 </header>
@@ -114,7 +114,7 @@ label{font-weight:700;font-size:14px;display:block;margin-bottom:4px}
   <div class="wrap hero">
     <div class="panel">
       <h1>Find estate &amp; garage sales near you 🏡</h1>
-      <p class="lede">Enter a ZIP code or a city and state. We'll open the best listing sites already pointed at your area, then help you plan the route, the budget and the fun.</p>
+      <p class="lede">Enter a ZIP code or a city and state. You'll see sales posted right here on Treasure Trail, plus the best listing sites already pointed at your area. Then plan the route, the budget and the fun.</p>
       <form id="searchForm" novalidate>
         <div class="form">
           <div><label for="zip">ZIP code</label><input id="zip" inputmode="numeric" maxlength="5" placeholder="e.g. 95123" autocomplete="postal-code"></div>
@@ -129,6 +129,7 @@ label{font-weight:700;font-size:14px;display:block;margin-bottom:4px}
         <div class="acts">
           <button type="submit">🔍 Find sales</button>
           <button type="button" class="ghost" id="locBtn">📍 Use my location</button>
+          <a class="btn ghost" href="post.html">📣 Post your sale</a>
         </div>
         <p id="status" class="muted" role="status" aria-live="polite"></p>
       </form>
@@ -181,11 +182,31 @@ label{font-weight:700;font-size:14px;display:block;margin-bottom:4px}
 .badge{display:inline-block;font-size:13px;font-weight:800;padding:2px 10px;border-radius:99px;background:var(--chip);color:var(--ink)}
 .badge.best{background:var(--sun);color:#2b2340}
 .helpers{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.live{margin-top:6px}.lhead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}.lhead h3{margin:0}
+.lacts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.lacts select{width:auto}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:10px}
+.lcard{border:2px solid var(--line);border-radius:18px;padding:14px;background:var(--bg);display:flex;flex-direction:column;gap:6px;scroll-margin-top:90px}
+.lcard.hl{border-color:var(--btn);box-shadow:0 0 0 3px var(--sun)}
+.lcard h4{font:600 19px Fredoka,Nunito,sans-serif;margin:0}.lcard .when{font-weight:800}.lcard p{margin:0}
+.lcard .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}.lcard .row .btn,.lcard .row button{font-size:14px;padding:8px 12px}
+.dist{font-size:13px;font-weight:800;color:var(--teal);white-space:nowrap}
+.rep{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.rep select{width:auto;flex:1}
+.lempty{grid-column:1/-1;text-align:center;padding:18px;border:2px dashed var(--line);border-radius:18px}
+.more{margin:26px 0 4px}
+.pin.lv{filter:drop-shadow(0 2px 2px #0005) hue-rotate(0deg)}.pin.lv b{background:#0f7a70}
 </style>
 <section class="band res" id="results" style="padding-top:0">
   <div class="wrap">
     <h2 id="resTitle">Sales near you</h2>
-    <p class="muted" id="resNote">Each button opens that site's live listings for your area in a new tab. When you spot a sale you like, add it to <a href="#trail">My Trail</a> to map it and get directions.</p>
+    <div class="panel live" id="live">
+      <div class="lhead"><h3>📣 Posted on Treasure Trail</h3>
+        <div class="lacts"><label class="sr" for="radius">Distance</label><select id="radius"><option value="10">Within 10 miles</option><option value="25" selected>Within 25 miles</option><option value="50">Within 50 miles</option></select>
+        <a class="btn" href="post.html">➕ Post your sale (free)</a></div></div>
+      <p class="muted" id="liveNote" role="status" aria-live="polite"></p>
+      <div class="lgrid" id="liveList"></div>
+    </div>
+    <h3 class="more">🔗 More listings on trusted sites</h3>
+    <p class="muted" id="resNote">Each button opens that site's own listings for your area in a new tab. When you spot a sale you like, add it to <a href="#trail">My Trail</a> to map it and get directions.</p>
     <div class="srcs" id="srcs"></div>
     <div class="helpers" id="helpers"></div>
   </div>
@@ -347,9 +368,9 @@ footer a{color:#ffd23f}.ppt{display:inline-flex;align-items:center;gap:6px;white
 .toast.on{transform:translateX(-50%) translateY(0)}
 </style>
 <footer>
-  <p>🧭 Treasure Trail links to independent listing sites. It doesn't copy, sell or verify their listings, so always confirm dates, hours and addresses on the original listing before you go.</p>
+  <p>🧭 Sales marked “Posted on Treasure Trail” are shared by their hosts. Treasure Trail also links to independent listing sites, and doesn't copy, sell or verify their listings. Always confirm dates, hours and addresses before you go.</p>
   <p>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. ZIP lookup by <a href="https://www.zippopotam.us/" target="_blank" rel="noopener">Zippopotam.us</a>. Forecasts from the <a href="https://www.weather.gov/" target="_blank" rel="noopener">National Weather Service</a>.</p>
-  <p><a href="contact.html">Contact</a> · <a href="https://github.com/KabobSaget/treasure-trail" target="_blank" rel="noopener">Source on GitHub</a> · <a href="https://github.com/KabobSaget" target="_blank" rel="noopener" class="ppt"><img src="icons/pixelpeak-tools.svg" width="18" height="18" alt=""> A <b>Pixel Peak Tools</b> project</a></p>
+  <p><a href="post.html">Post a sale</a> · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a> · <a href="https://github.com/KabobSaget/treasure-trail" target="_blank" rel="noopener">Source on GitHub</a> · <a href="https://github.com/KabobSaget" target="_blank" rel="noopener" class="ppt"><img src="icons/pixelpeak-tools.svg" width="18" height="18" alt=""> A <b>Pixel Peak Tools</b> project</a></p>
   <p>Happy hunting! 🛍️</p>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -438,7 +459,7 @@ $('#searchForm').addEventListener('submit',async e=>{
     else if(!st){status.textContent='⚠️ We couldn\'t look up that ZIP. Add the city and state, then try again.';$('#state').focus();return}
     else status.textContent='ℹ️ ZIP lookup is unavailable right now, so we used the city and state you entered.';
   } else status.textContent='';
-  lastLoc=loc;store.set('loc',loc);renderSources(loc);
+  lastLoc=loc;store.set('loc',loc);renderSources(loc);loadLive(loc);
   if(loc.lat&&map)map.setView([loc.lat,loc.lon],11);
   $('#results').scrollIntoView({block:'start'});
 });
@@ -456,6 +477,65 @@ $('#locBtn').addEventListener('click',()=>{
 });
 
 if(lastLoc){$('#zip').value=lastLoc.zip||'';$('#city').value=lastLoc.city||'';$('#state').value=lastLoc.st||'';renderSources(lastLoc)}
+
+/* ---------- Sales posted on Treasure Trail (live from the Treasure Trail API) ---------- */
+const API='https://treasuretrail-api.pixelpeaktools.com';
+let live=[],liveCenter=null;
+const fmtRange=s=>s.end_date&&s.end_date!==s.start_date?`${fmtDate(s.start_date)} – ${fmtDate(s.end_date)}`:fmtDate(s.start_date);
+const fullAddr=s=>`${s.address}, ${s.city}, ${s.state} ${s.zip}`;
+async function centerFor(l){
+  if(l.lat!=null)return{lat:l.lat,lon:l.lon};
+  try{const q=l.zip?`postalcode=${encodeURIComponent(l.zip)}`:`city=${encodeURIComponent(l.city||'')}&state=${encodeURIComponent(stName(l.st))}`;
+    const r=await fetchT(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=us&${q}`);const j=await r.json();
+    if(j[0]){l.lat=+j[0].lat;l.lon=+j[0].lon;store.set('loc',l);return{lat:l.lat,lon:l.lon}}}catch(e){}
+  return null;
+}
+async function loadLive(l,focusId){
+  const note=$('#liveNote');
+  if(!l||(!l.zip&&!l.city)){note.textContent='Enter a ZIP code or a city to see sales posted near you.';$('#liveList').innerHTML='';return}
+  note.textContent='🔎 Checking for sales posted near you…';
+  const c=await centerFor(l);
+  if(!c){note.textContent='Add a ZIP code to see sales posted near you.';$('#liveList').innerHTML='';return}
+  liveCenter=c;
+  try{const r=await fetchT(`${API}/sales?lat=${c.lat}&lon=${c.lon}&miles=${$('#radius').value}`);if(!r.ok)throw 0;const j=await r.json();live=j.sales||[]}
+  catch(e){live=[];note.textContent='Posted sales couldn\'t load right now. Please try again in a moment.';$('#liveList').innerHTML='';drawLive();return}
+  renderLive(focusId);
+}
+function liveCard(s){return `<article class="lcard" id="sale-${esc(s.id)}">
+  <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><h4>${TYPE_EM[s.type]||'🏷️'} ${esc(s.title)}</h4>${s.miles!=null?`<span class="dist">${esc(s.miles)} mi</span>`:''}</div>
+  <div class="when">${esc(fmtRange(s))} · ${esc(fmtTime(s.start_time))}–${esc(fmtTime(s.end_time))} ${countdown({date:s.start_date,start:s.start_time,end:s.end_time})}</div>
+  <p>${esc(fullAddr(s))}</p>
+  ${s.items?`<p class="muted">💎 ${esc(s.items)}</p>`:''}${s.description?`<p>${esc(s.description)}</p>`:''}
+  <div class="row"><button type="button" class="teal" data-live="add" data-id="${esc(s.id)}">➕ Add to my trail</button>
+  <a class="btn ghost" href="${esc(gDir(fullAddr(s)))}" target="_blank" rel="noopener">🧭 Directions</a>
+  <button type="button" class="ghost" data-live="report" data-id="${esc(s.id)}" aria-label="Report this listing">🚩</button></div></article>`}
+function renderLive(focusId){
+  const n=live.length,note=$('#liveNote');
+  note.textContent=n?`${n} sale${n===1?'':'s'} posted within ${$('#radius').value} miles. Times are the seller's local time.`:'';
+  $('#liveList').innerHTML=n?live.map(liveCard).join(''):`<div class="lempty"><p style="font-size:34px;margin:0">🏡</p><p><b>No sales posted near here yet.</b><br>Hosting one? Post it free and it shows up here for shoppers nearby.</p><a class="btn" href="post.html">📣 Post your sale</a></div>`;
+  drawLive();
+  if(focusId){const el=document.getElementById('sale-'+focusId);if(el){el.classList.add('hl');el.scrollIntoView({block:'center'})}}
+}
+$('#radius').addEventListener('change',()=>{if(lastLoc)loadLive(lastLoc)});
+$('#liveList').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-live]');if(!b)return;const s=live.find(x=>x.id===b.dataset.id);if(!s)return;
+  if(b.dataset.live==='add'){
+    if(sales.some(x=>x.liveId===s.id)){toast('That sale is already on your trail');return}
+    sales=sales.filter(x=>!x.demo);
+    sales.push({id:Date.now(),liveId:s.id,name:s.title,type:s.type,addr:fullAddr(s),date:s.start_date,start:s.start_time,end:s.end_time,notes:s.items,link:`https://treasuretrail.pixelpeaktools.com/#sale-${s.id}`,done:false,lat:s.lat,lon:s.lon});
+    save();renderList();toast(`📌 Added "${s.title}" to your trail`);
+  }
+  if(b.dataset.live==='report'){
+    const row=b.closest('.row');
+    row.insertAdjacentHTML('afterend',`<form class="rep" data-id="${esc(s.id)}"><label class="sr" for="r-${esc(s.id)}">Reason</label><select id="r-${esc(s.id)}"><option value="scam">Looks like a scam</option><option value="wrong">Wrong date or address</option><option value="prohibited">Prohibited items</option><option value="offensive">Offensive</option><option value="other">Something else</option></select><button type="submit">Send report</button></form>`);
+    b.remove();
+  }
+});
+$('#liveList').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,id=f.dataset.id;
+  try{await fetch(`${API}/sales/${encodeURIComponent(id)}/report`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({reason:f.querySelector('select').value})});f.outerHTML='<p class="muted">🚩 Thanks. We\'ll take a look.</p>'}
+  catch(err){toast('The report couldn\'t be sent. Please try again.')}
+});
 
 /* ---------- Trail ---------- */
 const TYPE_EM={garage:'🚗',yard:'🌳',estate:'🏺',moving:'📦',community:'🏘️',church:'⛪'};
@@ -580,6 +660,15 @@ function drawPins(){
      .bindPopup(`<b>${esc(s.name)}</b><br>${esc(s.addr)}<br><a href="${esc(gDir(s.addr))}" target="_blank" rel="noopener">🧭 Directions</a>`).addTo(layer)});
   if(pts.length===1)map.setView(pts[0],13);else if(pts.length>1)map.fitBounds(pts,{padding:[40,40],maxZoom:14});
 }
+let liveLayer=null;
+function drawLive(){
+  if(!map)return;if(!liveLayer)liveLayer=L.layerGroup().addTo(map);liveLayer.clearLayers();
+  const pts=[];
+  live.forEach(s=>{pts.push([s.lat,s.lon]);
+    L.marker([s.lat,s.lon],{icon:L.divIcon({className:'',html:`<div class="pin lv">${TYPE_EM[s.type]||'🏷️'}<b>📣</b></div>`,iconSize:[30,40],iconAnchor:[15,34]}),title:s.title})
+     .bindPopup(`<b>${esc(s.title)}</b><br>${esc(fmtRange(s))}<br>${esc(fullAddr(s))}<br><a href="#sale-${esc(s.id)}">See details</a> · <a href="${esc(gDir(fullAddr(s)))}" target="_blank" rel="noopener">Directions</a>`).addTo(liveLayer)});
+  if(!sales.some(x=>x.lat!=null)){if(pts.length>1)map.fitBounds(pts,{padding:[40,40],maxZoom:13});else if(liveCenter)map.setView([liveCenter.lat,liveCenter.lon],11)}
+}
 let geoBusy=false;
 async function geocodeAll(){
   if(geoBusy)return;geoBusy=true;
@@ -653,6 +742,17 @@ function drawChecks(){
 }
 $('#checks').addEventListener('change',e=>{const i=+e.target.dataset.i;checked=e.target.checked?[...new Set([...checked,i])]:checked.filter(x=>x!==i);store.set('checks',checked);drawChecks()});
 drawChecks();
+/* open a shared sale link (#sale-xxxxxxxxxx), otherwise load sales near the last search */
+async function openShared(id){
+  try{const r=await fetchT(`${API}/sales/${id}`);if(!r.ok)throw 0;const {sale}=await r.json();
+    const l={zip:sale.zip,city:sale.city,st:sale.state,lat:sale.lat,lon:sale.lon};
+    $('#zip').value=l.zip;$('#city').value=l.city;$('#state').value=l.st;lastLoc=l;store.set('loc',l);renderSources(l);await loadLive(l,id);
+    if(!live.some(x=>x.id===id))toast('That sale is no longer listed.')}
+  catch(e){toast('That sale is no longer listed. It may have ended or been removed.');if(lastLoc)loadLive(lastLoc)}
+}
+const shared=()=>{const m=location.hash.match(/^#sale-([a-z0-9]{10})$/);if(m)openShared(m[1]);return !!m};
+addEventListener('hashchange',shared);
+if(!shared()&&lastLoc)loadLive(lastLoc);
 try{if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}catch(e){}
 }
 </script>

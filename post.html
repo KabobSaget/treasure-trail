@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-6EOZPB1eCggt9fn7ECSEj+2TpYkEjT0vkUeDcJSihYk=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://treasuretrail-api.pixelpeaktools.com https://challenges.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post a sale – Treasure Trail</title>
+<meta name="description" content="Post your garage sale, yard sale or estate sale free on Treasure Trail so shoppers nearby can find it.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#c8461b">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Post a sale – Treasure Trail">
+<meta property="og:description" content="Post your garage sale, yard sale or estate sale free on Treasure Trail so shoppers nearby can find it.">
+<meta property="og:url" content="https://treasuretrail.pixelpeaktools.com/post.html">
+<meta property="og:image" content="https://treasuretrail.pixelpeaktools.com/icons/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top">
+ <div class="in">
+  <a class="logo" href="./">🧭 Treasure Trail</a>
+  <nav class="nav" aria-label="Site"><a href="./">Find sales</a><a href="post.html" aria-current="page">Post a sale</a><a href="contact.html">Contact</a></nav>
+ </div>
+ <svg class="bunting" viewBox="0 0 1200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h40l-20 20z" fill="#ffd23f"/><path d="M40 0h40l-20 20z" fill="#2bb3a3"/><path d="M80 0h40l-20 20z" fill="#ffffff"/><path d="M120 0h40l-20 20z" fill="#9b7bd4"/><path d="M160 0h40l-20 20z" fill="#6fcf7a"/><path d="M200 0h40l-20 20z" fill="#ffd23f"/><path d="M240 0h40l-20 20z" fill="#2bb3a3"/><path d="M280 0h40l-20 20z" fill="#ffffff"/><path d="M320 0h40l-20 20z" fill="#9b7bd4"/><path d="M360 0h40l-20 20z" fill="#6fcf7a"/><path d="M400 0h40l-20 20z" fill="#ffd23f"/><path d="M440 0h40l-20 20z" fill="#2bb3a3"/><path d="M480 0h40l-20 20z" fill="#ffffff"/><path d="M520 0h40l-20 20z" fill="#9b7bd4"/><path d="M560 0h40l-20 20z" fill="#6fcf7a"/><path d="M600 0h40l-20 20z" fill="#ffd23f"/><path d="M640 0h40l-20 20z" fill="#2bb3a3"/><path d="M680 0h40l-20 20z" fill="#ffffff"/><path d="M720 0h40l-20 20z" fill="#9b7bd4"/><path d="M760 0h40l-20 20z" fill="#6fcf7a"/><path d="M800 0h40l-20 20z" fill="#ffd23f"/><path d="M840 0h40l-20 20z" fill="#2bb3a3"/><path d="M880 0h40l-20 20z" fill="#ffffff"/><path d="M920 0h40l-20 20z" fill="#9b7bd4"/><path d="M960 0h40l-20 20z" fill="#6fcf7a"/><path d="M1000 0h40l-20 20z" fill="#ffd23f"/><path d="M1040 0h40l-20 20z" fill="#2bb3a3"/><path d="M1080 0h40l-20 20z" fill="#ffffff"/><path d="M1120 0h40l-20 20z" fill="#9b7bd4"/><path d="M1160 0h40l-20 20z" fill="#6fcf7a"/></svg>
+</header>
+<main>
+ <section aria-labelledby="h1">
+  <h1 id="h1">Post your sale 📣</h1>
+  <p class="lede">Hosting a garage sale, yard sale or estate sale? Post it free. It shows up on Treasure Trail's map and search for shoppers nearby, and it comes down by itself after the sale ends.</p>
+ </section>
+ <section class="grid2">
+  <div class="panel">
+   <form id="pform" class="form" novalidate aria-describedby="formNote">
+    <div class="full"><label for="title">Sale name <span class="req">*</span></label><input id="title" maxlength="80" required placeholder="e.g. Maple Street family garage sale"></div>
+    <div><label for="type">Type of sale <span class="req">*</span></label>
+     <select id="type"><option value="garage">🚗 Garage sale</option><option value="yard">🌳 Yard sale</option><option value="estate">🏺 Estate sale</option><option value="moving">📦 Moving sale</option><option value="community">🏘️ Community or block sale</option><option value="church">⛪ Church or charity sale</option></select></div>
+    <div><label for="zip">ZIP code <span class="req">*</span></label><input id="zip" inputmode="numeric" maxlength="5" required autocomplete="postal-code"></div>
+    <div class="full"><label for="address">Street address <span class="req">*</span></label><input id="address" maxlength="120" required autocomplete="street-address" placeholder="e.g. 123 Maple St"><div class="hint">Shown publicly so shoppers can find you. Removed automatically two days after the sale.</div></div>
+    <div><label for="city">City <span class="req">*</span></label><input id="city" maxlength="60" required autocomplete="address-level2"></div>
+    <div><label for="state">State <span class="req">*</span></label><select id="state" required autocomplete="address-level1"><option value="">Choose…</option></select></div>
+    <div><label for="sdate">First day <span class="req">*</span></label><input id="sdate" type="date" required></div>
+    <div><label for="edate">Last day</label><input id="edate" type="date"><div class="hint">Leave empty for a one-day sale (up to 7 days).</div></div>
+    <div><label for="stime">Opens <span class="req">*</span></label><input id="stime" type="time" value="08:00" required></div>
+    <div><label for="etime">Closes <span class="req">*</span></label><input id="etime" type="time" value="14:00" required></div>
+    <div class="full"><label for="items">Top items</label><input id="items" maxlength="200" placeholder="e.g. furniture, kids' clothes, tools, vinyl records"></div>
+    <div class="full"><label for="desc">Description</label><textarea id="desc" maxlength="600" placeholder="Anything shoppers should know: parking, cash only, early birds welcome, rain plan…"></textarea><div class="hint"><span id="dcount">0</span> / 600 · Please leave out links, email addresses and phone numbers.</div></div>
+    <div class="honey" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" tabindex="-1" autocomplete="off"></div>
+    <div class="full check"><input type="checkbox" id="agree" required><label for="agree" style="font-size:15px;margin:0">I'm the host of this sale, and it follows the <a href="#rules">posting rules</a>.</label></div>
+    <div class="full"><div id="ts"></div><p class="hint" id="tsNote"></p></div>
+    <div class="full acts"><button type="submit" id="send">📣 Post my sale</button><span class="muted">Free · no account needed</span></div>
+   </form>
+   <div id="formNote" class="notice bad" role="alert" hidden style="margin-top:14px"></div>
+   <div id="done" hidden>
+    <h2>🎉 Your sale is live!</h2>
+    <p>Shoppers searching near <b id="dWhere"></b> can now find it. Save your <b>seller link</b>: it's the only way to remove the sale early, and it's also saved in this browser.</p>
+    <div class="keybox"><label class="sr" for="mlink">Seller link</label><input id="mlink" readonly><button type="button" id="copyLink" class="teal">📋 Copy</button></div>
+    <p class="muted" id="approx" hidden>We couldn't pin your exact street address, so your sale appears at the middle of your ZIP code. Shoppers still see your full address.</p>
+    <div class="acts" style="margin-top:14px"><a class="btn" id="viewIt" href="./">👀 See it on Treasure Trail</a><button type="button" class="ghost" id="another">➕ Post another sale</button></div>
+   </div>
+  </div>
+  <aside class="panel" id="rules" aria-labelledby="rulesH">
+   <h2 id="rulesH">Posting rules</h2>
+   <ul class="rules">
+    <li>Post only sales you're hosting or running, with the real address and times.</li>
+    <li>Family-friendly wording only.</li>
+    <li>No firearms, ammunition, alcohol, tobacco or vapes, medicines, recalled baby gear, or anything illegal to sell.</li>
+    <li>No ads, links, businesses or online-only sales.</li>
+    <li>Don't share anyone else's personal information.</li>
+   </ul>
+   <p class="muted">Listings that break these rules are removed. You can post up to 3 sales a day. Sales disappear from search when they end, and are deleted two days later. See the <a href="privacy.html">privacy policy</a>.</p>
+   <h2 style="margin-top:18px">Your posted sales</h2>
+   <div id="mine"><p class="muted">Sales you post from this browser appear here.</p></div>
+  </aside>
+ </section>
+</main>
+<footer><span><b>🧭 Treasure Trail</b> · Free, family-friendly and built for sale-day fun.</span>
+ <nav aria-label="Footer"><a href="./">Find sales</a><a href="post.html">Post a sale</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a><a class="pp" href="https://github.com/KabobSaget" target="_blank" rel="noopener" title="More free tools from Pixel Peak Tools"><img src="icons/pixelpeak-tools.svg" width="18" height="18" alt=""><span>A <b>Pixel Peak Tools</b> project</span></a></nav></footer>
+<script>
+{
+const API='https://treasuretrail-api.pixelpeaktools.com',SITEKEY='0x4AAAAAAGhndWVwxQQ-ohHM',SITE='https://treasuretrail.pixelpeaktools.com';
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('tt.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('tt.'+k,JSON.stringify(v))}catch(e){}}};
+const STATES=['AL','AK','AZ','AR','CA','CO','CT','DE','DC','FL','GA','HI','ID','IL','IN','IA','KS','KY','LA','ME','MD','MA','MI','MN','MS','MO','MT','NE','NV','NH','NJ','NM','NY','NC','ND','OH','OK','OR','PA','RI','SC','SD','TN','TX','UT','VT','VA','WA','WV','WI','WY'];
+$('state').insertAdjacentHTML('beforeend',STATES.map(s=>`<option>${s}</option>`).join(''));
+const pad=n=>String(n).padStart(2,'0');
+const day=(o=0)=>{const d=new Date(Date.now()+o*864e5);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+$('sdate').min=day(0);$('sdate').max=day(90);$('sdate').value=day(0);$('edate').min=day(0);
+$('sdate').addEventListener('change',()=>{$('edate').min=$('sdate').value;if($('edate').value&&$('edate').value<$('sdate').value)$('edate').value=''});
+$('zip').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,5)});
+$('desc').addEventListener('input',e=>{$('dcount').textContent=e.target.value.length});
+const loc=store.get('loc',null);if(loc){if(loc.zip)$('zip').value=loc.zip;if(loc.city)$('city').value=loc.city;if(loc.st)$('state').value=loc.st}
+
+/* Turnstile (Cloudflare's privacy-friendly "I am human" check) */
+let tsId=null,tsToken='';
+window.ttTurnstile=()=>{try{tsId=turnstile.render('#ts',{sitekey:SITEKEY,callback:t=>{tsToken=t},'expired-callback':()=>{tsToken=''},'error-callback':()=>{tsToken='';$('tsNote').textContent='The human check had a problem. Please reload the page.'}})}catch(e){$('tsNote').textContent='The human check couldn\'t load. Please reload the page.'}};
+const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=ttTurnstile';s.async=true;s.defer=true;s.onerror=()=>{$('tsNote').textContent='The human check couldn\'t load. Check your connection or ad blocker, then reload.'};document.head.appendChild(s);
+
+/* my posted sales (kept in this browser) */
+let mine=store.get('mine',[]).filter(m=>m.end>=day(-2));store.set('mine',mine);
+function drawMine(){$('mine').innerHTML=mine.length?'<ul class="rules">'+mine.map(m=>`<li><b>${esc(m.title)}</b> · ${esc(m.start)}<br><a href="manage.html#${esc(m.id)}.${esc(m.key)}">Manage or remove</a> · <a href="./#sale-${esc(m.id)}">View</a></li>`).join('')+'</ul>':'<p class="muted">Sales you post from this browser appear here.</p>'}
+drawMine();
+
+const note=$('formNote'),send=$('send');
+const showErr=(m,el)=>{note.textContent='⚠️ '+m;note.hidden=false;if(el){el.setAttribute('aria-invalid','true');el.focus()}};
+$('pform').addEventListener('input',e=>{if(e.target.getAttribute('aria-invalid')==='true')e.target.setAttribute('aria-invalid','false')});
+$('pform').addEventListener('submit',async e=>{
+  e.preventDefault();note.hidden=true;
+  const v=id=>$(id).value.trim();
+  if(v('title').length<4)return showErr('Give your sale a name (at least 4 characters).',$('title'));
+  if(!/^\d{5}$/.test(v('zip')))return showErr('Enter a 5-digit ZIP code.',$('zip'));
+  if(v('address').length<5)return showErr('Enter the street address.',$('address'));
+  if(v('city').length<2)return showErr('Enter the city.',$('city'));
+  if(!v('state'))return showErr('Choose a state.',$('state'));
+  if(!v('sdate'))return showErr('Choose the first day of the sale.',$('sdate'));
+  const end=v('edate')||v('sdate');
+  if(end<v('sdate'))return showErr('The last day must be on or after the first day.',$('edate'));
+  if((Date.parse(end)-Date.parse(v('sdate')))/864e5>6)return showErr('A sale can run for up to 7 days.',$('edate'));
+  if(end===v('sdate')&&v('etime')<=v('stime'))return showErr('Closing time must be after opening time.',$('etime'));
+  if(!$('agree').checked)return showErr('Please confirm you\'re the host and the sale follows the posting rules.',$('agree'));
+  if(!tsToken)return showErr('Please complete the "I am human" check.');
+  send.disabled=true;send.textContent='Posting…';
+  try{
+    const body={title:v('title'),type:v('type'),address:v('address'),city:v('city'),state:v('state'),zip:v('zip'),start_date:v('sdate'),end_date:end,start_time:v('stime'),end_time:v('etime'),items:v('items'),description:v('desc'),website:v('website'),turnstile:tsToken};
+    const r=await fetch(API+'/sales',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(j.error||'Your sale couldn\'t be posted. Please try again.');
+    mine.unshift({id:j.id,key:j.key,title:body.title,start:body.start_date,end:body.end_date});store.set('mine',mine);drawMine();
+    store.set('loc',{zip:body.zip,city:body.city,st:body.state,lat:null,lon:null});
+    $('mlink').value=`${SITE}/manage.html#${j.id}.${j.key}`;$('viewIt').href='./#sale-'+j.id;$('dWhere').textContent=`${body.city}, ${body.state}`;$('approx').hidden=!j.approx;
+    $('pform').hidden=true;$('done').hidden=false;$('done').scrollIntoView({block:'start'});
+  }catch(err){showErr(err.message||'Your sale couldn\'t be posted. Please check your connection and try again.')}
+  finally{send.disabled=false;send.textContent='📣 Post my sale';tsToken='';try{turnstile.reset(tsId)}catch(e){}}
+});
+$('copyLink').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('mlink').value);$('copyLink').textContent='✅ Copied'}catch(e){$('mlink').select()}});
+$('another').addEventListener('click',()=>{$('pform').reset();$('sdate').value=day(0);$('dcount').textContent='0';$('done').hidden=true;$('pform').hidden=false;$('title').focus()});
+try{if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}catch(e){}
+}
+</script>
+</body>
+</html>

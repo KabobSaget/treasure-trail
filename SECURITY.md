@@ -31,7 +31,7 @@ Helpful details to include:
 
 ## Scope
 
-**In scope:** the code in this repository and the live site at https://treasuretrail.pixelpeaktools.com.
+**In scope:** the code in this repository, the live site at https://treasuretrail.pixelpeaktools.com, and the Treasure Trail API at https://treasuretrail-api.pixelpeaktools.com.
 
 **Out of scope:**
 

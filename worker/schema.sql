@@ -34,3 +34,7 @@ CREATE TABLE IF NOT EXISTS posts (
   created TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS posts_ip ON posts (ip_hash, created);
+CREATE TABLE IF NOT EXISTS config (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL
+);

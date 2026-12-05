@@ -1,5 +1,7 @@
 // Treasure Trail API — a Cloudflare Worker that stores sales people post on Treasure Trail.
-// Data lives in a Cloudflare D1 database (see schema.sql). Secrets are set in Cloudflare, never in this file.
+// Data lives in a Cloudflare D1 database (see schema.sql). No secrets are kept in this file:
+// the Turnstile secret is a Worker secret (TURNSTILE_SECRET), and the moderation and hashing keys
+// are random values the Worker creates in its own database on first use.
 //
 // Routes
 //   GET    /health
@@ -51,6 +53,16 @@ export default {
     await env.DB.prepare("DELETE FROM posts WHERE created < datetime('now','-2 days')").run();
   }
 };
+
+/* ---------- private keys kept in the database ---------- */
+let CONFIG = null;
+async function config(env) {
+  if (CONFIG) return CONFIG;
+  for (const k of ['admin_secret', 'ip_salt']) await env.DB.prepare('INSERT OR IGNORE INTO config (key, value) VALUES (?, ?)').bind(k, randomId(40)).run();
+  const { results } = await env.DB.prepare('SELECT key, value FROM config').all();
+  CONFIG = Object.fromEntries(results.map(r => [r.key, r.value]));
+  return CONFIG;
+}
 
 /* ---------- helpers ---------- */
 function corsHeaders(request) {
@@ -122,12 +134,13 @@ async function createSale(request, env, ctx, cors) {
   if (err) return json({ error: err }, 422, cors);
 
   // Turnstile: proves a person filled in the form
+  if (!env.TURNSTILE_SECRET) return json({ error: 'Posting opens very soon. Please try again later.' }, 503, cors);
   const ip = ipOf(request);
   const tv = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: String(b.turnstile || ''), remoteip: ip }) }).then(r => r.json()).catch(() => ({ success: false }));
   if (!tv.success) return json({ error: 'Please complete the "I am human" check and try again.' }, 403, cors);
 
   // Rate limit by a salted hash of the IP address (the address itself is never stored)
-  const ipHash = await sha256(env.IP_SALT + ip);
+  const ipHash = await sha256((await config(env)).ip_salt + ip);
   const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM posts WHERE ip_hash = ? AND created > datetime('now','-1 day')").bind(ipHash).first();
   if (recent.n >= MAX_POSTS_PER_DAY) return json({ error: `You can post up to ${MAX_POSTS_PER_DAY} sales a day. Please try again tomorrow.` }, 429, cors);
 
@@ -151,7 +164,7 @@ async function createSale(request, env, ctx, cors) {
       .bind(id, s.title, s.type, s.description, s.items, s.address, s.city, s.state, s.zip, lat, lon, s.start_date, s.end_date, s.start_time, s.end_time, await sha256(key), ipHash),
     env.DB.prepare("INSERT INTO posts (ip_hash, created) VALUES (?, datetime('now'))").bind(ipHash)
   ]);
-  const hide = `${API}/admin/hide?id=${id}&sig=${await hmac(env.ADMIN_SECRET, 'hide:' + id)}`;
+  const hide = `${API}/admin/hide?id=${id}&sig=${await hmac((await config(env)).admin_secret, 'hide:' + id)}`;
   ctx.waitUntil(sendAlert(env, `New sale posted: ${s.title}`,
     `A new sale was posted on Treasure Trail.\n\n${s.title} (${s.type})\n${s.address}, ${s.city}, ${s.state} ${s.zip}\n${s.start_date} to ${s.end_date}, ${s.start_time}–${s.end_time}\n\n${s.description}\nItems: ${s.items}\n\nIf this listing breaks the posting rules, hide it with one click:\n${hide}\n`));
   return json({ id, key, approx }, 201, cors);
@@ -197,12 +210,12 @@ async function reportSale(id, request, env, ctx, cors) {
   const reason = reasons.includes(b.reason) ? b.reason : 'other';
   const sale = await env.DB.prepare('SELECT id, title, status FROM sales WHERE id = ?').bind(id).first();
   if (!sale) return json({ error: 'Sale not found.' }, 404, cors);
-  const ipHash = await sha256(env.IP_SALT + ipOf(request));
+  const ipHash = await sha256((await config(env)).ip_salt + ipOf(request));
   const ins = await env.DB.prepare("INSERT OR IGNORE INTO reports (sale_id, ip_hash, reason, created) VALUES (?,?,?,datetime('now'))").bind(id, ipHash, reason).run();
   if (ins.meta.changes) {
     await env.DB.prepare(`UPDATE sales SET reports = reports + 1, status = CASE WHEN reports + 1 >= ${HIDE_AFTER_REPORTS} THEN 'hidden' ELSE status END WHERE id = ?`).bind(id).run();
-    const hide = `${API}/admin/hide?id=${id}&sig=${await hmac(env.ADMIN_SECRET, 'hide:' + id)}`;
-    const show = `${API}/admin/show?id=${id}&sig=${await hmac(env.ADMIN_SECRET, 'show:' + id)}`;
+    const hide = `${API}/admin/hide?id=${id}&sig=${await hmac((await config(env)).admin_secret, 'hide:' + id)}`;
+    const show = `${API}/admin/show?id=${id}&sig=${await hmac((await config(env)).admin_secret, 'show:' + id)}`;
     ctx.waitUntil(sendAlert(env, `Listing reported: ${sale.title}`, `Someone reported a Treasure Trail listing as "${reason}".\n\n${sale.title}\n${SITE}/#sale-${id}\n\nListings are hidden automatically after ${HIDE_AFTER_REPORTS} reports.\nHide it now: ${hide}\nShow it again: ${show}\n`));
   }
   return json({ ok: true }, 200, cors);
@@ -210,7 +223,7 @@ async function reportSale(id, request, env, ctx, cors) {
 
 async function adminToggle(action, url, env) {
   const id = url.searchParams.get('id') || '', sig = url.searchParams.get('sig') || '';
-  const good = /^[a-z0-9]{10}$/.test(id) && sig === await hmac(env.ADMIN_SECRET, action + ':' + id);
+  const good = /^[a-z0-9]{10}$/.test(id) && sig === await hmac((await config(env)).admin_secret, action + ':' + id);
   const page = (msg) => new Response(`<!DOCTYPE html><meta name="viewport" content="width=device-width,initial-scale=1"><title>Treasure Trail</title><body style="font:18px system-ui;max-width:32em;margin:15vh auto;padding:0 20px;text-align:center"><p style="font-size:40px">🧭</p><p>${msg}</p><p><a href="${SITE}">Back to Treasure Trail</a></p>`, { status: good ? 200 : 403, headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex', 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'" } });
   if (!good) return page('This link is not valid.');
   const r = await env.DB.prepare('UPDATE sales SET status = ? WHERE id = ?').bind(action === 'hide' ? 'hidden' : 'active', id).run();

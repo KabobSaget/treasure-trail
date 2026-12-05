@@ -1,0 +1,20 @@
+# Dependabot keeps the GitHub Actions used by this repository up to date.
+# The site itself has no package manager: Leaflet is loaded from cdnjs at a pinned version
+# (see index.html), so check https://leafletjs.com/download.html now and then for a new release.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "08:00"
+      timezone: "America/Los_Angeles"
+    labels:
+      - "dependencies"
+    commit-message:
+      prefix: "ci"
+    groups:
+      github-actions:
+        patterns:
+          - "*"

@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-N/TpcqV1OZmSW40q5lkGr7/huxi4YRQzB9PkOW+4NnM=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.zippopotam.us https://nominatim.openstreetmap.org https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treasure Trail – Estate &amp; Garage Sale Finder</title>
+<meta name="description" content="Find estate sales, garage sales and yard sales near you, plan a route, and make sale day fun for the whole family.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#c8461b">
+<meta name="color-scheme" content="light dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Treasure Trail">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Treasure Trail – Estate &amp; Garage Sale Finder">
+<meta property="og:description" content="Find estate and garage sales near you, map your route, and make sale day fun for the whole family.">
+<meta property="og:url" content="https://treasuretrail.pixelpeaktools.com/">
+<meta property="og:image" content="https://treasuretrail.pixelpeaktools.com/icons/social-card.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+/* VOICE: cheerful Saturday-morning family outing, plain and helpful.
+   IDEA: a hand-lettered yard-sale sign and price tags strung on bunting.
+   PICTURE: an illustrated front yard with a sale table, tags and a signpost.
+   COLOUR and TYPE: sunshine yellow ground, price-tag orange, teal; Fredoka + Nunito.
+   LAYOUT: search panel with scene, then trail + map, fun zone, tips. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff4d6,#1c1730);--panel:light-dark(#ffffff,#2a2244);--ink:light-dark(#2b2340,#fff2d6);--soft:light-dark(#6a5f80,#c9bfe0);
+--tag:light-dark(#ff6b35,#ff8a5b);--teal:light-dark(#0f7a70,#3fd1bf);--btn:light-dark(#c8461b,#ff8a5b);--on:light-dark(#fff,#1c1730);--sun:#ffd23f;--line:light-dark(#f0dfb3,#40365e);--chip:light-dark(#fff1c2,#3a3058);--ok:light-dark(#1a7a45,#5ad98f);--dot:light-dark(#ff6b3524,#ffffff14);--pat:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20240%22%20fill%3D%22none%22%20stroke%3D%22%23ff6b35%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cg%20transform%3D%22rotate%28-16%2050%2050%29%22%3E%3Cpath%20d%3D%22M22%2038h40l12%2012-12%2012H22z%22%20fill%3D%22%23ffffff80%22%2F%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%2250%22%20r%3D%223%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate%2812%20170%20160%29%22%3E%3Cpath%20d%3D%22M140%20150h36l11%2011-11%2011h-36z%22%20fill%3D%22%23ffffff80%22%2F%3E%3Ccircle%20cx%3D%22178%22%20cy%3D%22161%22%20r%3D%223%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M180%2040l4%209%2010%201-7%207%202%2010-9-5-9%205%202-10-7-7%2010-1z%22%2F%3E%3Cpath%20d%3D%22M40%20170q10-12%2020%200t20%200%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2296%22%20r%3D%225%22%2F%3E%3Cpath%20d%3D%22M100%20220h24M112%20208v24%22%2F%3E%3C%2Fsvg%3E")}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--pat:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20240%22%20fill%3D%22none%22%20stroke%3D%22%23ffd23f%22%20stroke-opacity%3D%22.10%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cg%20transform%3D%22rotate%28-16%2050%2050%29%22%3E%3Cpath%20d%3D%22M22%2038h40l12%2012-12%2012H22z%22%20fill%3D%22%23ffffff05%22%2F%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%2250%22%20r%3D%223%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate%2812%20170%20160%29%22%3E%3Cpath%20d%3D%22M140%20150h36l11%2011-11%2011h-36z%22%20fill%3D%22%23ffffff05%22%2F%3E%3Ccircle%20cx%3D%22178%22%20cy%3D%22161%22%20r%3D%223%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M180%2040l4%209%2010%201-7%207%202%2010-9-5-9%205%202-10-7-7%2010-1z%22%2F%3E%3Cpath%20d%3D%22M40%20170q10-12%2020%200t20%200%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2296%22%20r%3D%225%22%2F%3E%3Cpath%20d%3D%22M100%20220h24M112%20208v24%22%2F%3E%3C%2Fsvg%3E")}}
+:root[data-theme=dark]{--pat:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20240%22%20fill%3D%22none%22%20stroke%3D%22%23ffd23f%22%20stroke-opacity%3D%22.10%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cg%20transform%3D%22rotate%28-16%2050%2050%29%22%3E%3Cpath%20d%3D%22M22%2038h40l12%2012-12%2012H22z%22%20fill%3D%22%23ffffff05%22%2F%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%2250%22%20r%3D%223%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate%2812%20170%20160%29%22%3E%3Cpath%20d%3D%22M140%20150h36l11%2011-11%2011h-36z%22%20fill%3D%22%23ffffff05%22%2F%3E%3Ccircle%20cx%3D%22178%22%20cy%3D%22161%22%20r%3D%223%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M180%2040l4%209%2010%201-7%207%202%2010-9-5-9%205%202-10-7-7%2010-1z%22%2F%3E%3Cpath%20d%3D%22M40%20170q10-12%2020%200t20%200%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2296%22%20r%3D%225%22%2F%3E%3Cpath%20d%3D%22M100%20220h24M112%20208v24%22%2F%3E%3C%2Fsvg%3E")}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--pat) 0 0/240px 240px,radial-gradient(var(--dot) 1.6px,transparent 1.8px) 0 0/22px 22px,var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0 0 .4em;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:21px}
+a{color:var(--teal);font-weight:700}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:clamp(16px,2.5vw,26px);box-shadow:0 6px 0 var(--line)}
+button,.btn{font:700 16px Nunito,sans-serif;min-height:44px;padding:10px 18px;border-radius:14px;border:2px solid transparent;cursor:pointer;background:var(--btn);color:var(--on);text-decoration:none;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+button.ghost,.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button.teal,.btn.teal{background:var(--teal);color:var(--on)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+input,select,textarea{font:16px Nunito,sans-serif;min-height:44px;padding:9px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+label{font-weight:700;font-size:14px;display:block;margin-bottom:4px}
+.muted{color:var(--soft);font-size:14px}.sr{position:absolute;left:-9999px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:1000;background:var(--btn);color:var(--on)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px max(5vw,16px)}
+.logo{font:700 24px Fredoka,sans-serif;color:var(--on);text-decoration:none;margin-right:auto;white-space:nowrap}
+.nav{display:flex;flex-wrap:wrap;gap:4px}.nav a{color:var(--on);text-decoration:none;padding:8px 10px;border-radius:10px;font-weight:700;font-size:15px}
+.nav a:hover{background:#ffffff2e}.nav a:focus-visible{outline-color:var(--on)}
+.bunting{display:block;width:100%;height:26px;background:var(--btn)}
+@media(max-width:600px){.nav a{padding:6px 8px;font-size:14px}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#find">🧭 Treasure Trail</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#find">🔍 Find</a><a href="#trail">🗺️ My Trail</a><a href="#fun">🎉 Fun Zone</a><a href="#tips">💡 Tips</a><a href="contact.html">✉️ Contact</a>
+    </nav>
+  </div>
+</header>
+<svg class="bunting" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true">
+  <defs><path id="fl" d="M0 0h40l-20 24z"/></defs>
+  <g id="flags"></g>
+</svg>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(18px,3vw,36px);align-items:center}
+.hero h1{font-size:clamp(32px,5vw,52px);margin-bottom:.25em}
+.lede{font-size:17px;max-width:60ch;margin:0 0 18px}
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:12px}
+.types{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.types button{background:var(--chip);color:var(--ink);border-color:var(--line)}
+.types button[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.scene{background:linear-gradient(#bfe9ff,#e8f8ff 60%);border-radius:22px;border:2px solid var(--line);overflow:hidden;aspect-ratio:400/282;position:relative}
+.scene{margin:0}.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{position:absolute;left:10px;top:10px;display:flex;gap:8px;align-items:center;background:#ffffffe6;color:#2b2340;border-radius:99px;padding:6px 6px 6px 14px;font-weight:800;font-size:14px;box-shadow:0 2px 8px #0002;max-width:calc(100% - 20px)}
+.cap .mini{min-height:32px;padding:4px 10px;font-size:13px;border-radius:99px}
+.item{cursor:pointer;outline:none}.item .lift{transition:transform .2s}
+.item:hover .lift,.item:focus-visible .lift{transform:translateY(-4px)}
+.item:focus-visible .tag path{stroke:#11897d;stroke-width:2.4}
+.item.sold .tag path{fill:#11897d;stroke:#11897d}.item.sold .tag text{fill:#fff}.item.sold .tag circle{fill:#fff}
+.pop{font:700 12px Fredoka,sans-serif;fill:#11897d;animation:up 1.1s ease-out forwards}
+@keyframes up{to{transform:translateY(-26px);opacity:0}}
+.cloud{animation:drift 26s linear infinite alternate}.cloud.c2{animation-duration:34s}
+@keyframes drift{to{transform:translateX(40px)}}
+.rays{transform-box:fill-box;transform-origin:center;animation:spin 30s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.kid .arm-l{transform-box:fill-box;transform-origin:80% 100%;animation:wave 2.4s ease-in-out infinite}
+@keyframes wave{50%{transform:rotate(-10deg)}}
+.dog .tail{transform-box:fill-box;transform-origin:100% 100%;animation:wag .6s ease-in-out infinite alternate}@keyframes wag{to{transform:rotate(25deg)}}
+.sign .board{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4s ease-in-out infinite}@keyframes sway{50%{transform:rotate(3deg)}}
+#status{margin:12px 0 0;min-height:1.5em}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.scene{order:-1}}
+@media(max-width:600px){.form{grid-template-columns:1fr 1fr}.form .city{grid-column:1/-1}}
+</style>
+<section class="band" id="find">
+  <div class="wrap hero">
+    <div class="panel">
+      <h1>Find estate &amp; garage sales near you 🏡</h1>
+      <p class="lede">Enter a ZIP code or a city and state. We'll open the best listing sites already pointed at your area, then help you plan the route, the budget and the fun.</p>
+      <form id="searchForm" novalidate>
+        <div class="form">
+          <div><label for="zip">ZIP code</label><input id="zip" inputmode="numeric" maxlength="5" placeholder="e.g. 95123" autocomplete="postal-code"></div>
+          <div class="city"><label for="city">City</label><input id="city" placeholder="e.g. San Jose" autocomplete="address-level2"></div>
+          <div><label for="state">State</label><select id="state" autocomplete="address-level1"><option value="">Choose…</option></select></div>
+        </div>
+        <div class="types" role="group" aria-label="Sale type">
+          <button type="button" data-t="all" aria-pressed="true">✨ All sales</button>
+          <button type="button" data-t="estate" aria-pressed="false">🏺 Estate sales</button>
+          <button type="button" data-t="garage" aria-pressed="false">🚗 Garage &amp; yard sales</button>
+        </div>
+        <div class="acts">
+          <button type="submit">🔍 Find sales</button>
+          <button type="button" class="ghost" id="locBtn">📍 Use my location</button>
+        </div>
+        <p id="status" class="muted" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <figure class="scene" role="group" aria-label="Illustration of a family shopping at a garage sale. Tap an item to buy it."><svg viewBox="0 18 400 282" preserveAspectRatio="xMidYMax slice" id="sceneSvg"><defs><linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd6ff"/><stop offset="1" stop-color="#e6f7ff"/></linearGradient>
+<linearGradient id="gGar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4b66"/><stop offset="1" stop-color="#3d3248"/></linearGradient></defs>
+<rect width="400" height="300" fill="url(#gSky)"/>
+<g class="sun"><circle cx="352" cy="46" r="22" fill="#ffd23f"/><g class="rays" stroke="#ffd23f" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M352 12v-6M352 86v-6M318 46h-6M392 46h-6M328 22l-4-4M380 74l-4-4M376 22l4-4M328 70l-4 4"/></g></g>
+<g class="cloud c1" fill="#fff"><ellipse cx="70" cy="40" rx="26" ry="10"/><ellipse cx="88" cy="33" rx="16" ry="10"/></g>
+<g class="cloud c2" fill="#fff" opacity=".9"><ellipse cx="230" cy="26" rx="22" ry="8"/><ellipse cx="244" cy="21" rx="12" ry="7"/></g>
+<g class="birds" stroke="#2b2340" stroke-width="1.4" fill="none" stroke-linecap="round"><path d="M150 50q4-4 8 0q4-4 8 0"/><path d="M172 40q3-3 6 0q3-3 6 0"/></g>
+<path d="M0 196q90-26 200-6t200-4v114H0z" fill="#7bd389"/>
+<!-- house with open garage -->
+<rect x="14" y="104" width="170" height="96" fill="#ffc2a8"/><path d="M4 108l95-56 95 56z" fill="#e85d4a"/><rect x="128" y="64" width="12" height="26" fill="#a0473a"/>
+<rect x="30" y="122" width="28" height="24" rx="2" fill="#bfe9ff" stroke="#fff" stroke-width="3"/>
+<rect x="74" y="130" width="98" height="70" fill="url(#gGar)"/><rect x="74" y="122" width="98" height="10" fill="#d7d2de"/>
+<g fill="#8a6a50"><rect x="80" y="160" width="22" height="16"/><rect x="84" y="146" width="16" height="14"/><rect x="148" y="166" width="18" height="10"/></g>
+<rect x="104" y="150" width="40" height="3" fill="#9d8fb0"/><rect x="104" y="170" width="40" height="3" fill="#9d8fb0"/>
+<circle cx="112" cy="145" r="5" fill="#2bb3a3"/><rect x="122" y="139" width="8" height="11" fill="#ffd23f"/><rect x="134" y="162" width="9" height="8" fill="#ff6b35"/>
+<path class="bunting2" d="M74 132q49 14 98 0" stroke="#fff" stroke-width="1" fill="none"/>
+<g class="bunting2"><path d="M80 134l4 8 4-6z" fill="#ffd23f"/><path d="M96 138l4 8 4-6z" fill="#2bb3a3"/><path d="M112 140l4 8 4-6z" fill="#ff6b35"/><path d="M128 140l4 8 4-6z" fill="#9b7bd4"/><path d="M144 138l4 8 4-6z" fill="#ffd23f"/><path d="M160 134l4 8 4-6z" fill="#2bb3a3"/></g>
+<path d="M0 226q110-22 230 0t170-6v80H0z" fill="#3bb273"/>
+<path d="M184 200l40 100h-46z" fill="#d9c7a8" opacity=".55"/>
+<g><rect x="30" y="176" width="3" height="56" fill="#6b6b7a"/><rect x="86" y="176" width="3" height="56" fill="#6b6b7a"/><rect x="28" y="174" width="63" height="3" fill="#6b6b7a"/>
+<path d="M38 177l-6 8v22h16v-22z" fill="#ff8fb1"/><path d="M56 177l-6 8v26h16v-26z" fill="#6ac1f5"/><path d="M74 177l-6 8v20h16v-20z" fill="#ffd23f"/></g>
+<g class="person seller" transform="translate(322 238) scale(0.8)"><ellipse cx="0" cy="0" rx="14" ry="3" fill="#0002"/><rect x="-8" y="-40" width="6" height="38" rx="3" fill="#2b2340"/><rect x="2" y="-40" width="6" height="38" rx="3" fill="#2b2340"/><ellipse cx="-5" cy="-1" rx="6" ry="3" fill="#3a2a2a"/><ellipse cx="5" cy="-1" rx="6" ry="3" fill="#3a2a2a"/><path d="M-13 -66q13-6 26 0l2 30h-30z" fill="#ff6b35"/><rect x="-3" y="-73" width="6" height="8" fill="#8d5a3b"/><g class="arm-l"><path d="M-11 -64L-20 -50" stroke="#ff6b35" stroke-width="7" stroke-linecap="round"/><circle cx="-20" cy="-50" r="3.6" fill="#8d5a3b"/></g><g class="arm-r"><path d="M11 -64L19 -48" stroke="#ff6b35" stroke-width="7" stroke-linecap="round"/><circle cx="19" cy="-48" r="3.6" fill="#8d5a3b"/></g><circle cx="0" cy="-82" r="11" fill="#8d5a3b"/><circle cx="0" cy="-97" r="5.5" fill="#2b2340"/><path d="M-11 -84q0-14 11-14t11 14q-5-7-11-7t-11 7z" fill="#2b2340"/><circle cx="-4" cy="-83" r="1.3" fill="#2b2340"/><circle cx="4" cy="-83" r="1.3" fill="#2b2340"/><path d="M-4 -77.5q4 3 8 0" stroke="#2b2340" stroke-width="1.3" fill="none" stroke-linecap="round"/><circle cx="-7" cy="-79" r="1.8" fill="#ff8a8a" opacity=".45"/><circle cx="7" cy="-79" r="1.8" fill="#ff8a8a" opacity=".45"/><rect x="-9" y="-58" width="18" height="18" rx="3" fill="#fff" opacity=".85"/><text x="0" y="-45" text-anchor="middle" font-size="8" fill="#ff6b35" font-family="Fredoka,sans-serif">$</text></g>
+<rect x="200" y="214" width="150" height="9" rx="3" fill="#a0673f"/><rect x="208" y="223" width="7" height="34" fill="#8a5533"/><rect x="336" y="223" width="7" height="34" fill="#8a5533"/><rect x="200" y="214" width="150" height="4" fill="#fff" opacity=".35"/>
+<g class="item" tabindex="0" role="button" aria-pressed="false" aria-label="Mug, $1. Tap to buy." data-price="$1" transform="translate(212 214)"><g class="lift"><path d="M0 0v-14q0-4 4-4h10q4 0 4 4v14z" fill="#2bb3a3"/><path d="M18 -12q6 0 6 6t-6 6" stroke="#2bb3a3" stroke-width="2.5" fill="none"/><g class="tag" transform="translate(-2 -32) rotate(-8)"><path d="M0 0h20l5 5-5 5h-20z" fill="#fff" stroke="#ff6b35" stroke-width="1.4"/><circle cx="20" cy="5" r="1.3" fill="#ff6b35"/><text x="9.5" y="7.6" text-anchor="middle" font-size="7" font-weight="700" font-family="Fredoka,sans-serif" fill="#ff6b35">$1</text></g></g></g>
+<g class="item" tabindex="0" role="button" aria-pressed="false" aria-label="Teddy bear, $2. Tap to buy." data-price="$2" transform="translate(244 214)"><g class="lift"><circle cx="8" cy="-12" r="9" fill="#c98a5a"/><circle cx="2" cy="-21" r="4" fill="#c98a5a"/><circle cx="14" cy="-21" r="4" fill="#c98a5a"/><circle cx="5" cy="-13" r="1.2" fill="#2b2340"/><circle cx="11" cy="-13" r="1.2" fill="#2b2340"/><ellipse cx="8" cy="-9" rx="3" ry="2" fill="#f2d2b3"/><g class="tag" transform="translate(6 -40) rotate(-8)"><path d="M0 0h20l5 5-5 5h-20z" fill="#fff" stroke="#ff6b35" stroke-width="1.4"/><circle cx="20" cy="5" r="1.3" fill="#ff6b35"/><text x="9.5" y="7.6" text-anchor="middle" font-size="7" font-weight="700" font-family="Fredoka,sans-serif" fill="#ff6b35">$2</text></g></g></g>
+<g class="item" tabindex="0" role="button" aria-pressed="false" aria-label="Antique vase, $8. Tap to buy." data-price="$8" transform="translate(272 214)"><g class="lift"><path d="M4 0q-6-10 0-22h-3v-4h12v4h-3q6 12 0 22z" fill="#9b7bd4"/><path d="M3 -12h10" stroke="#fff" stroke-width="1.5" opacity=".6"/><g class="tag" transform="translate(0 -40) rotate(-8)"><path d="M0 0h20l5 5-5 5h-20z" fill="#fff" stroke="#ff6b35" stroke-width="1.4"/><circle cx="20" cy="5" r="1.3" fill="#ff6b35"/><text x="9.5" y="7.6" text-anchor="middle" font-size="7" font-weight="700" font-family="Fredoka,sans-serif" fill="#ff6b35">$8</text></g></g></g>
+<g class="item" tabindex="0" role="button" aria-pressed="false" aria-label="Stack of books, $3. Tap to buy." data-price="$3" transform="translate(294 214)"><g class="lift"><rect x="0" y="-8" width="26" height="8" fill="#e85d4a"/><rect x="2" y="-15" width="22" height="7" fill="#ffd23f"/><rect x="1" y="-22" width="24" height="7" fill="#6ac1f5"/><g class="tag" transform="translate(0 -33) rotate(-8)"><path d="M0 0h20l5 5-5 5h-20z" fill="#fff" stroke="#ff6b35" stroke-width="1.4"/><circle cx="20" cy="5" r="1.3" fill="#ff6b35"/><text x="9.5" y="7.6" text-anchor="middle" font-size="7" font-weight="700" font-family="Fredoka,sans-serif" fill="#ff6b35">$3</text></g></g></g>
+<g class="item" tabindex="0" role="button" aria-pressed="false" aria-label="Vintage radio, $5. Tap to buy." data-price="$5" transform="translate(326 214)"><g class="lift"><rect x="0" y="-16" width="20" height="16" rx="2" fill="#5a4b66"/><circle cx="7" cy="-8" r="4.5" fill="#d7d2de"/><rect x="13" y="-13" width="5" height="3" fill="#ffd23f"/><path d="M3 -16l6-7" stroke="#5a4b66" stroke-width="1.5"/><g class="tag" transform="translate(-4 -27) rotate(-8)"><path d="M0 0h20l5 5-5 5h-20z" fill="#fff" stroke="#ff6b35" stroke-width="1.4"/><circle cx="20" cy="5" r="1.3" fill="#ff6b35"/><text x="9.5" y="7.6" text-anchor="middle" font-size="7" font-weight="700" font-family="Fredoka,sans-serif" fill="#ff6b35">$5</text></g></g></g>
+<g class="item" tabindex="0" role="button" aria-pressed="false" aria-label="Floor lamp, $6. Tap to buy." data-price="$6" transform="translate(342 268)"><g class="lift"><path d="M2 0h14l-3-3h-8z" fill="#5a4b66"/><rect x="8" y="-30" width="2" height="27" fill="#5a4b66"/><path d="M0 -30h18l-4-14h-10z" fill="#ff8fb1"/><g class="tag" transform="translate(-8 -58) rotate(-8)"><path d="M0 0h20l5 5-5 5h-20z" fill="#fff" stroke="#ff6b35" stroke-width="1.4"/><circle cx="20" cy="5" r="1.3" fill="#ff6b35"/><text x="9.5" y="7.6" text-anchor="middle" font-size="7" font-weight="700" font-family="Fredoka,sans-serif" fill="#ff6b35">$6</text></g></g></g>
+<g transform="translate(118 262)" fill="none" stroke="#2b2340" stroke-width="2.2"><circle cx="0" cy="-10" r="10"/><circle cx="34" cy="-10" r="10"/><path d="M0 -10l12-16h16l6 16M12 -26l8 16h8M28 -26l-2-6h6" stroke="#ff6b35"/></g>
+<g class="sign" transform="translate(366 194)"><rect x="-2" y="0" width="5" height="64" fill="#7a4b3a"/><g class="board"><rect x="-26" y="-34" width="54" height="36" rx="6" fill="#fff" stroke="#ff6b35" stroke-width="3"/>
+<text x="1" y="-19" text-anchor="middle" font-size="10" font-weight="700" font-family="Fredoka,sans-serif" fill="#ff6b35">GARAGE</text><text x="1" y="-6" text-anchor="middle" font-size="10" font-weight="700" font-family="Fredoka,sans-serif" fill="#11897d">SALE ★</text></g></g>
+<g class="person grandma" transform="translate(54 262) scale(0.72)"><ellipse cx="0" cy="0" rx="14" ry="3" fill="#0002"/><path d="M-12 -40h24l2 18h-28z" fill="#5a4b66"/><rect x="-8" y="-40" width="6" height="38" rx="3" fill="#f1c9a5"/><rect x="2" y="-40" width="6" height="38" rx="3" fill="#f1c9a5"/><ellipse cx="-5" cy="-1" rx="6" ry="3" fill="#3a2a2a"/><ellipse cx="5" cy="-1" rx="6" ry="3" fill="#3a2a2a"/><path d="M-13 -66q13-6 26 0l2 30h-30z" fill="#9b7bd4"/><rect x="-3" y="-73" width="6" height="8" fill="#f1c9a5"/><g class="arm-l"><path d="M-11 -64L-14 -38" stroke="#9b7bd4" stroke-width="7" stroke-linecap="round"/><circle cx="-14" cy="-38" r="3.6" fill="#f1c9a5"/></g><g class="arm-r"><path d="M11 -64L20 -54" stroke="#9b7bd4" stroke-width="7" stroke-linecap="round"/><circle cx="20" cy="-54" r="3.6" fill="#f1c9a5"/></g><circle cx="0" cy="-82" r="11" fill="#f1c9a5"/><circle cx="0" cy="-97" r="5.5" fill="#e8e8ef"/><path d="M-11 -84q0-14 11-14t11 14q-5-7-11-7t-11 7z" fill="#e8e8ef"/><circle cx="-4" cy="-83" r="1.3" fill="#2b2340"/><circle cx="4" cy="-83" r="1.3" fill="#2b2340"/><path d="M-4 -77.5q4 3 8 0" stroke="#2b2340" stroke-width="1.3" fill="none" stroke-linecap="round"/><circle cx="-7" cy="-79" r="1.8" fill="#ff8a8a" opacity=".45"/><circle cx="7" cy="-79" r="1.8" fill="#ff8a8a" opacity=".45"/><path d="M-17 -40h10v12h-10z" fill="#2bb3a3"/><path d="M-16 -40q3-8 8 0" stroke="#2bb3a3" stroke-width="1.5" fill="none"/><circle cx="-4" cy="-83" r="3.2" fill="none" stroke="#2b2340" stroke-width="1"/><circle cx="4" cy="-83" r="3.2" fill="none" stroke="#2b2340" stroke-width="1"/></g>
+<g class="person dad" transform="translate(186 268) scale(0.86)"><ellipse cx="0" cy="0" rx="14" ry="3" fill="#0002"/><rect x="-8" y="-40" width="6" height="38" rx="3" fill="#3d5a80"/><rect x="2" y="-40" width="6" height="38" rx="3" fill="#3d5a80"/><ellipse cx="-5" cy="-1" rx="6" ry="3" fill="#3a2a2a"/><ellipse cx="5" cy="-1" rx="6" ry="3" fill="#3a2a2a"/><path d="M-13 -66q13-6 26 0l2 30h-30z" fill="#2bb3a3"/><rect x="-3" y="-73" width="6" height="8" fill="#c68b5e"/><g class="arm-l"><path d="M-11 -64L-18 -40" stroke="#2bb3a3" stroke-width="7" stroke-linecap="round"/><circle cx="-18" cy="-40" r="3.6" fill="#c68b5e"/></g><g class="arm-r"><path d="M11 -64L22 -56" stroke="#2bb3a3" stroke-width="7" stroke-linecap="round"/><circle cx="22" cy="-56" r="3.6" fill="#c68b5e"/></g><circle cx="0" cy="-82" r="11" fill="#c68b5e"/><path d="M-11 -86q0-12 11-12t11 12z" fill="#3a2a2a"/><path d="M0 -87h16q0 3-4 3h-12z" fill="#3a2a2a"/><circle cx="-4" cy="-83" r="1.3" fill="#2b2340"/><circle cx="4" cy="-83" r="1.3" fill="#2b2340"/><path d="M-4 -77.5q4 3 8 0" stroke="#2b2340" stroke-width="1.3" fill="none" stroke-linecap="round"/><circle cx="-7" cy="-79" r="1.8" fill="#ff8a8a" opacity=".45"/><circle cx="7" cy="-79" r="1.8" fill="#ff8a8a" opacity=".45"/></g>
+<g class="person mom" transform="translate(262 276) scale(0.8)"><ellipse cx="0" cy="0" rx="14" ry="3" fill="#0002"/><rect x="-8" y="-40" width="6" height="38" rx="3" fill="#2b2340"/><rect x="2" y="-40" width="6" height="38" rx="3" fill="#2b2340"/><ellipse cx="-5" cy="-1" rx="6" ry="3" fill="#3a2a2a"/><ellipse cx="5" cy="-1" rx="6" ry="3" fill="#3a2a2a"/><path d="M-13 -66q13-6 26 0l2 30h-30z" fill="#e85d4a"/><rect x="-3" y="-73" width="6" height="8" fill="#8d5a3b"/><g class="arm-l"><path d="M-11 -64L-18 -42" stroke="#e85d4a" stroke-width="7" stroke-linecap="round"/><circle cx="-18" cy="-42" r="3.6" fill="#8d5a3b"/></g><g class="arm-r"><path d="M11 -64L20 -40" stroke="#e85d4a" stroke-width="7" stroke-linecap="round"/><circle cx="20" cy="-40" r="3.6" fill="#8d5a3b"/></g><circle cx="0" cy="-82" r="11" fill="#8d5a3b"/><path d="M-12 -82q0-17 12-17t12 17v14q-3 2-5 0v-14q-7-4-14 0v14q-2 2-5 0z" fill="#1f1724"/><circle cx="-4" cy="-83" r="1.3" fill="#2b2340"/><circle cx="4" cy="-83" r="1.3" fill="#2b2340"/><path d="M-4 -77.5q4 3 8 0" stroke="#2b2340" stroke-width="1.3" fill="none" stroke-linecap="round"/><circle cx="-7" cy="-79" r="1.8" fill="#ff8a8a" opacity=".45"/><circle cx="7" cy="-79" r="1.8" fill="#ff8a8a" opacity=".45"/><rect x="14" y="-46" width="14" height="16" rx="3" fill="#ffd23f"/><path d="M16 -46q5-8 10 0" stroke="#c9a52a" stroke-width="1.5" fill="none"/></g>
+<g class="person kid" transform="translate(232 272) scale(0.56)"><ellipse cx="0" cy="0" rx="14" ry="3" fill="#0002"/><rect x="-8" y="-40" width="6" height="38" rx="3" fill="#e85d4a"/><rect x="2" y="-40" width="6" height="38" rx="3" fill="#e85d4a"/><ellipse cx="-5" cy="-1" rx="6" ry="3" fill="#3a2a2a"/><ellipse cx="5" cy="-1" rx="6" ry="3" fill="#3a2a2a"/><path d="M-13 -66q13-6 26 0l2 30h-30z" fill="#ffd23f"/><rect x="-3" y="-73" width="6" height="8" fill="#f1c9a5"/><g class="arm-l"><path d="M-11 -64L-16 -96" stroke="#ffd23f" stroke-width="7" stroke-linecap="round"/><circle cx="-16" cy="-96" r="3.6" fill="#f1c9a5"/></g><g class="arm-r"><path d="M11 -64L16 -40" stroke="#ffd23f" stroke-width="7" stroke-linecap="round"/><circle cx="16" cy="-40" r="3.6" fill="#f1c9a5"/></g><circle cx="0" cy="-82" r="11" fill="#f1c9a5"/><path d="M-11 -84q0-14 11-14t11 14q-4-6-11-6t-11 6z" fill="#7a4b3a"/><path d="M10 -90q9 4 6 16q-4-6-8-10z" fill="#7a4b3a"/><circle cx="-4" cy="-83" r="1.3" fill="#2b2340"/><circle cx="4" cy="-83" r="1.3" fill="#2b2340"/><path d="M-4 -77.5q4 3 8 0" stroke="#2b2340" stroke-width="1.3" fill="none" stroke-linecap="round"/><circle cx="-7" cy="-79" r="1.8" fill="#ff8a8a" opacity=".45"/><circle cx="7" cy="-79" r="1.8" fill="#ff8a8a" opacity=".45"/><path d="M-16 -96q-14 -50 -24 -84" stroke="#2b2340" stroke-width="1" fill="none"/><ellipse cx="-40" cy="-192" rx="10" ry="12" fill="#ff6b35"/><path d="M-42 -180l2 3 2-3z" fill="#ff6b35"/></g>
+<g class="dog" transform="translate(300 286)"><ellipse cx="0" cy="-8" rx="13" ry="7" fill="#c98a5a"/><circle cx="12" cy="-14" r="6" fill="#c98a5a"/><path d="M14 -19l4-4 1 6z" fill="#7a4b3a"/><circle cx="14" cy="-15" r="1" fill="#2b2340"/><rect x="-9" y="-4" width="3" height="6" fill="#c98a5a"/><rect x="5" y="-4" width="3" height="6" fill="#c98a5a"/><path class="tail" d="M-12 -10q-6-6-4-12" stroke="#c98a5a" stroke-width="3" fill="none" stroke-linecap="round"/></g><g id="pops"></g></svg><figcaption class="cap"><span id="soldMsg">🛒 Tap an item to buy it!</span><button type="button" class="mini" id="restock" hidden>↺ Restock</button></figcaption></figure>
+  </div>
+</section>
+
+<style>
+.res{display:none}.res.on{display:block}
+.srcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:14px}
+.src{display:flex;flex-direction:column;gap:8px;position:relative}
+.src .em{font-size:30px}.src p{margin:0;flex:1}
+.badge{display:inline-block;font-size:13px;font-weight:800;padding:2px 10px;border-radius:99px;background:var(--chip);color:var(--ink)}
+.badge.best{background:var(--sun);color:#2b2340}
+.helpers{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+</style>
+<section class="band res" id="results" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="resTitle">Sales near you</h2>
+    <p class="muted" id="resNote">Each button opens that site's live listings for your area in a new tab. When you spot a sale you like, add it to <a href="#trail">My Trail</a> to map it and get directions.</p>
+    <div class="srcs" id="srcs"></div>
+    <div class="helpers" id="helpers"></div>
+  </div>
+</section>
+
+<style>
+.trail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start}
+.addf{display:grid;grid-template-columns:1fr 1fr;gap:10px}.addf .full{grid-column:1/-1}
+.list{display:grid;gap:12px;margin-top:14px}
+.sale{border:2px solid var(--line);border-radius:18px;padding:14px;background:var(--panel);position:relative}
+.sale.done{opacity:.6}.sale h3{font-size:19px;margin:0 0 4px;padding-right:70px}
+.sale .when{font-weight:700}.sale .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sale .row .btn,.sale .row button{font-size:14px;padding:8px 12px;min-height:44px}
+.num{position:absolute;top:12px;right:12px;font:700 15px Fredoka,sans-serif;background:var(--btn);color:var(--on);border-radius:99px;padding:2px 10px}
+.cd{display:inline-block;font-size:13px;font-weight:800;border-radius:99px;padding:2px 10px;background:var(--chip)}
+.cd.live{background:var(--ok);color:var(--on)}
+.mapbox{position:relative;height:440px;border-radius:22px;overflow:hidden;border:2px solid var(--line);background:linear-gradient(135deg,#d9f2e3,#cdeefc)}
+#map{position:absolute;inset:0}
+.mapmsg{position:absolute;inset:auto 12px 12px 12px;z-index:500;background:var(--panel);border-radius:14px;padding:10px 14px;font-size:14px;border:2px solid var(--line);display:none}
+.mapmsg.on{display:block}
+.pin{font-size:26px;line-height:1;filter:drop-shadow(0 2px 2px #0005);text-align:center}
+.pin b{display:block;font:700 12px Fredoka,sans-serif;background:#ff6b35;color:#fff;border-radius:99px;width:20px;margin:-6px auto 0}
+.tbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.empty{text-align:center;padding:24px;border:2px dashed var(--line);border-radius:18px}
+@media(max-width:900px){.trail{grid-template-columns:1fr}.mapbox{height:340px}}
+@media(max-width:600px){.addf{grid-template-columns:1fr}}
+</style>
+<section class="band" id="trail" style="background:var(--panel);border-block:2px solid var(--line)">
+  <div class="wrap">
+    <h2>My Sale Trail 🗺️</h2>
+    <p class="muted" style="max-width:70ch">Copy the sales you like from the listing sites into your trail. We'll pin them on the map, count down to opening time, and build turn-by-turn directions. Your trail stays in this browser only.</p>
+    <div class="trail">
+      <div>
+        <details class="panel" id="addBox" open>
+          <summary style="cursor:pointer;font:600 20px Fredoka,sans-serif">➕ Add a sale</summary>
+          <form id="addForm" class="addf" style="margin-top:12px" novalidate>
+            <div class="full"><label for="sName">Sale name</label><input id="sName" maxlength="80" placeholder="e.g. Maple Street moving sale"></div>
+            <div><label for="sType">Type</label><select id="sType"><option value="garage">🚗 Garage sale</option><option value="yard">🌳 Yard sale</option><option value="estate">🏺 Estate sale</option><option value="moving">📦 Moving sale</option><option value="community">🏘️ Community sale</option><option value="church">⛪ Church or charity sale</option></select></div>
+            <div><label for="sDate">Date</label><input id="sDate" type="date"></div>
+            <div class="full"><label for="sAddr">Street address *</label><input id="sAddr" maxlength="160" placeholder="e.g. 123 Main St, San Jose, CA 95123" autocomplete="street-address"></div>
+            <div><label for="sStart">Opens</label><input id="sStart" type="time" value="08:00"></div>
+            <div><label for="sEnd">Closes</label><input id="sEnd" type="time" value="14:00"></div>
+            <div class="full"><label for="sNotes">Must-see items or notes</label><input id="sNotes" maxlength="160" placeholder="e.g. vintage Pyrex, kids' bikes, cash only"></div>
+            <div class="full"><label for="sLink">Listing link (optional)</label><input id="sLink" type="url" maxlength="300" placeholder="Paste the listing page address"></div>
+            <div class="full acts"><button type="submit">📌 Add to my trail</button><span class="muted" id="addMsg" role="status"></span></div>
+          </form>
+        </details>
+        <div class="tbar">
+          <a class="btn teal" id="routeAll" href="#" target="_blank" rel="noopener">🚙 Route all stops</a>
+          <button type="button" class="ghost" id="sortTime">⏰ Sort by time</button>
+          <button type="button" class="ghost" id="sortNear">📏 Shortest route</button>
+          <button type="button" class="ghost" id="copyList">📋 Copy list</button>
+          <button type="button" class="ghost" id="clearAll">🧹 Clear</button>
+        </div>
+        <div class="list" id="list"></div>
+      </div>
+      <div>
+        <div class="mapbox"><div id="map" role="region" aria-label="Map of saved sales"></div><div class="mapmsg" id="mapMsg"></div></div>
+        <p class="muted">📍 Pins come from OpenStreetMap address lookups and can be a little off. Always check the address on the listing before you drive.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.fun{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+.bingo{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0}
+.bingo button{aspect-ratio:1;min-height:0;padding:4px;flex-direction:column;gap:2px;font-size:12px;line-height:1.15;background:var(--chip);color:var(--ink);border-color:var(--line);border-radius:12px}
+.bingo button span{font-size:clamp(18px,3.4vw,26px)}
+.bingo button[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal);transform:rotate(-2deg)}
+.win{font:700 22px Fredoka,sans-serif;color:var(--btn);min-height:1.4em;margin:0}
+.meter{height:16px;background:var(--chip);border-radius:99px;overflow:hidden;margin:8px 0}.meter i{display:block;height:100%;background:var(--ok);width:0;transition:width .4s}
+.meter.over i{background:var(--tag)}
+.finds{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.finds li{display:flex;gap:8px;align-items:center;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.finds li span{flex:1}.finds li b{white-space:nowrap}.finds button{min-height:36px;padding:4px 10px;font-size:14px}
+.inl{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto;gap:8px;align-items:end}
+.checks{list-style:none;padding:0;margin:8px 0 0;columns:2 200px}
+.checks li{break-inside:avoid;margin-bottom:4px}
+.checks label{display:flex;gap:10px;align-items:center;font-weight:600;font-size:16px;min-height:40px;cursor:pointer}
+.checks input{width:22px;height:22px;min-height:0;accent-color:var(--teal)}
+.big{font:700 clamp(30px,5vw,44px) Fredoka,sans-serif;margin:0}
+.confetti{position:fixed;top:-20px;font-size:24px;z-index:3000;pointer-events:none;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media(max-width:900px){.fun{grid-template-columns:1fr}}
+@media(max-width:600px){.inl{grid-template-columns:1fr 1fr}.inl button{grid-column:1/-1}}
+</style>
+<section class="band" id="fun">
+  <div class="wrap">
+    <h2>Fun Zone 🎉</h2>
+    <p class="muted" style="max-width:70ch">Sale day is a treasure hunt. Give the kids a bingo card, keep the grown-up budget in check, and pack everything before you leave.</p>
+    <div class="fun">
+      <div class="panel">
+        <h3>🎯 Treasure Hunt Bingo</h3>
+        <p class="muted" style="margin:0">Tap a square when someone spots it at a sale. Five in a row wins!</p>
+        <div class="bingo" id="bingo" aria-label="Bingo card"></div>
+        <p class="win" id="win" role="status" aria-live="polite"></p>
+        <button type="button" class="ghost" id="newCard">🔄 New card</button>
+      </div>
+      <div style="display:grid;gap:20px">
+        <div class="panel">
+          <h3>💵 Budget Buddy</h3>
+          <div class="inl" style="grid-template-columns:minmax(0,1fr) auto"><div><label for="budget">Today's budget ($)</label><input id="budget" type="number" min="0" step="1" inputmode="decimal" value="60"></div></div>
+          <p class="big" id="left">$60.00 left</p>
+          <div class="meter" id="meter"><i></i></div>
+          <form id="findForm" class="inl" novalidate>
+            <div><label for="fName">What did you find?</label><input id="fName" maxlength="60" placeholder="e.g. Board game"></div>
+            <div><label for="fPrice">Price ($)</label><input id="fPrice" type="number" min="0" step="0.25" inputmode="decimal" placeholder="3"></div>
+            <button type="submit">Add</button>
+          </form>
+          <ul class="finds" id="finds"></ul>
+        </div>
+        <div class="panel">
+          <h3>🎒 Sale-Day Checklist</h3>
+          <ul class="checks" id="checks"></ul>
+          <p class="muted" id="checkCount" style="margin:6px 0 0"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.tips ul{margin:0;padding-left:1.2em}.tips li{margin-bottom:6px}
+</style>
+<section class="band" id="tips" style="background:var(--panel);border-top:2px solid var(--line)">
+  <div class="wrap">
+    <h2>Tips from seasoned treasure hunters 💡</h2>
+    <div class="tips">
+      <div class="panel"><h3>🤝 Haggle the friendly way</h3><ul>
+        <li>Ask "Would you take $5?" with a smile rather than criticizing the item.</li>
+        <li>Bundle several items for one price. Sellers love clearing a table.</li>
+        <li>Prices often drop in the last hour, but the best finds go early.</li>
+        <li>Carry small bills and coins so paying is quick and fair.</li></ul></div>
+      <div class="panel"><h3>🏺 Estate sale etiquette</h3><ul>
+        <li>Many companies hand out numbers at the door before opening. Arrive early to get a low one.</li>
+        <li>Check the listing for payment rules. Some take cards, some are cash only.</li>
+        <li>Bring a tape measure and a plan for moving furniture the same day.</li>
+        <li>Never handle fragile items roughly or move "Sold" tags.</li></ul></div>
+      <div class="panel"><h3>🛡️ Safety first</h3><ul>
+        <li>Check used cribs, car seats, strollers and toys on the <a href="https://www.cpsc.gov/Recalls" target="_blank" rel="noopener">CPSC recall list</a> and car seats with <a href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener">NHTSA recalls</a>.</li>
+        <li>Shop with a buddy, stay outside the home unless it's a staffed estate sale, and keep kids close.</li>
+        <li>Never pay a "deposit" by gift card, wire or crypto. That's a common scam (see <a href="https://consumer.ftc.gov/" target="_blank" rel="noopener">FTC consumer advice</a>).</li>
+        <li>Be wary of listings with no address, pushy payment requests, or prices that seem too good to be true.</li></ul></div>
+      <div class="panel"><h3>🧺 Hosting your own sale?</h3><ul>
+        <li>Check your city's rules: some require a free permit or limit signs.</li>
+        <li>Post your listing on two or three of the sites above at least three days ahead.</li>
+        <li>Price everything with tags, and group items by theme.</li>
+        <li>Plan where leftovers go: a donation pickup makes cleanup easy.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:#2b2340;color:#fff2d6;padding:28px max(5vw,16px);font-size:14px}
+footer a{color:#ffd23f}.ppt{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.ppt img{width:18px;height:18px;border-radius:4px}footer p{max-width:90ch;margin:0 auto 8px;text-align:center}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(140%);background:#2b2340;color:#fff;padding:12px 18px;border-radius:14px;z-index:4000;font-weight:700;max-width:92vw;transition:transform .25s;box-shadow:0 6px 18px #0004}
+.toast.on{transform:translateX(-50%) translateY(0)}
+</style>
+<footer>
+  <p>🧭 Treasure Trail links to independent listing sites. It doesn't copy, sell or verify their listings, so always confirm dates, hours and addresses on the original listing before you go.</p>
+  <p>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. ZIP lookup by <a href="https://www.zippopotam.us/" target="_blank" rel="noopener">Zippopotam.us</a>. Forecasts from the <a href="https://www.weather.gov/" target="_blank" rel="noopener">National Weather Service</a>.</p>
+  <p><a href="contact.html">Contact</a> · <a href="https://github.com/KabobSaget/treasure-trail" target="_blank" rel="noopener">Source on GitHub</a> · <a href="https://github.com/KabobSaget" target="_blank" rel="noopener" class="ppt"><img src="icons/pixelpeak-tools.svg" width="18" height="18" alt=""> A <b>Pixel Peak Tools</b> project</a></p>
+  <p>Happy hunting! 🛍️</p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('tt.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('tt.'+k,JSON.stringify(v))}catch(e){}}};
+let toastT;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),3200)};
+const fetchT=(url,ms=7000)=>{const c=new AbortController();const id=setTimeout(()=>c.abort(),ms);return fetch(url,{signal:c.signal,headers:{Accept:'application/json'}}).finally(()=>clearTimeout(id))};
+
+/* bunting */
+const cols=['#ffd23f','#2bb3a3','#ffffff','#9b7bd4','#6fcf7a'];
+$('#flags').innerHTML=Array.from({length:30},(_,i)=>`<use href="#fl" x="${i*40}" fill="${cols[i%cols.length]}"/>`).join('');
+
+/* states */
+const STATES=[['AL','Alabama'],['AK','Alaska'],['AZ','Arizona'],['AR','Arkansas'],['CA','California'],['CO','Colorado'],['CT','Connecticut'],['DE','Delaware'],['DC','District of Columbia'],['FL','Florida'],['GA','Georgia'],['HI','Hawaii'],['ID','Idaho'],['IL','Illinois'],['IN','Indiana'],['IA','Iowa'],['KS','Kansas'],['KY','Kentucky'],['LA','Louisiana'],['ME','Maine'],['MD','Maryland'],['MA','Massachusetts'],['MI','Michigan'],['MN','Minnesota'],['MS','Mississippi'],['MO','Missouri'],['MT','Montana'],['NE','Nebraska'],['NV','Nevada'],['NH','New Hampshire'],['NJ','New Jersey'],['NM','New Mexico'],['NY','New York'],['NC','North Carolina'],['ND','North Dakota'],['OH','Ohio'],['OK','Oklahoma'],['OR','Oregon'],['PA','Pennsylvania'],['RI','Rhode Island'],['SC','South Carolina'],['SD','South Dakota'],['TN','Tennessee'],['TX','Texas'],['UT','Utah'],['VT','Vermont'],['VA','Virginia'],['WA','Washington'],['WV','West Virginia'],['WI','Wisconsin'],['WY','Wyoming']];
+const stName=c=>(STATES.find(s=>s[0]===c)||[])[1]||'';
+$('#state').insertAdjacentHTML('beforeend',STATES.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join(''));
+
+/* sale-type chips */
+let saleType=store.get('type','all');
+const setType=t=>{saleType=t;store.set('type',t);document.querySelectorAll('.types button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===t)))};
+document.querySelectorAll('.types button').forEach(b=>b.addEventListener('click',()=>{setType(b.dataset.t);if($('#results').classList.contains('on'))renderSources(lastLoc)}));
+setType(saleType);
+
+/* slugs */
+const clean=c=>c.trim().replace(/[.'’]/g,'').replace(/[^A-Za-z0-9]+/g,' ').trim();
+const slugLower=c=>clean(c).toLowerCase().replace(/ /g,'-');
+const slugTitle=c=>clean(c).split(' ').map(w=>w[0].toUpperCase()+w.slice(1).toLowerCase()).join('-');
+
+/* listing sources (URL formats verified Dec 2026) */
+const SOURCES=[
+ {id:'esn',em:'🏺',name:'EstateSales.NET',kind:'estate',desc:'The largest directory of professionally run estate sales, with photos, hours and company details.',
+  url:l=>l.city&&l.st?`https://www.estatesales.net/${l.st}/${slugTitle(l.city)}${l.zip?'/'+l.zip:''}`:l.st?`https://www.estatesales.net/${l.st}`:'https://www.estatesales.net/states'},
+ {id:'gsalr',em:'🗺️',name:'Gsalr',kind:'garage',desc:'Garage and yard sales pulled together from many sources, shown on a map.',
+  url:l=>l.city&&l.st?`https://gsalr.com/garage-sales-${slugLower(l.city)}-${l.st.toLowerCase()}.html`:l.st?`https://gsalr.com/site-map/us/${l.st.toLowerCase()}.html`:'https://gsalr.com/'},
+ {id:'yss',em:'🏷️',name:'Yard Sale Search',kind:'garage',desc:'Yard, garage, moving and estate sales listed by local sellers, with maps and route tools.',
+  url:l=>l.city&&l.st?`https://www.yardsalesearch.com/garage-sales-${slugLower(l.city)}-${l.st.toLowerCase()}.html`:l.st?`https://www.yardsalesearch.com/garage-sales-${slugLower(stName(l.st))}.html`:'https://www.yardsalesearch.com/'},
+ {id:'gsf',em:'🔎',name:'Garage Sale Finder',kind:'garage',desc:'A long-running directory of yard sales searchable by city, ZIP code or map.',
+  url:l=>l.city&&l.st?`https://garagesalefinder.com/yard-sales/${slugLower(l.city)}-${l.st.toLowerCase()}/`:'https://garagesalefinder.com/yard-sales/by-zip/'},
+ {id:'cl',em:'📰',name:'Craigslist garage sales',kind:'garage',desc:'Local classifieds. Pick your nearest city, then open "garage & moving sales". Use extra caution with private listings.',
+  url:()=>'https://www.craigslist.org/about/sites#US'}
+];
+
+let lastLoc=store.get('loc',null);
+function renderSources(l){
+  const order=[...SOURCES].sort((a,b)=>saleType==='all'?0:(a.kind===saleType?-1:0)-(b.kind===saleType?-1:0));
+  const where=l.city?`${l.city}, ${l.st}${l.zip?' '+l.zip:''}`:l.st?stName(l.st):`ZIP ${l.zip}`;
+  $('#resTitle').textContent=`Sales near ${where} 🎈`;
+  $('#srcs').innerHTML=order.map(s=>{
+    const best=saleType!=='all'&&s.kind===saleType;
+    return `<div class="panel src"><span class="em" aria-hidden="true">${s.em}</span><h3>${esc(s.name)}</h3>
+      <div>${best?'<span class="badge best">⭐ Best match</span> ':''}<span class="badge">${s.kind==='estate'?'Estate sales':'Garage &amp; yard sales'}</span></div>
+      <p>${esc(s.desc)}</p><a class="btn" href="${esc(s.url(l))}" target="_blank" rel="noopener">Open listings ↗</a></div>`}).join('');
+  const q=l.zip||(l.city?`${l.city}, ${l.st}`:stName(l.st));
+  const term=saleType==='estate'?'estate sale':saleType==='garage'?'garage sale':'estate sale OR garage sale';
+  $('#helpers').innerHTML=`<a class="btn ghost" target="_blank" rel="noopener" href="https://forecast.weather.gov/zipcity.php?inputstring=${encodeURIComponent(q)}">☀️ Sale-day forecast</a>
+    <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(term+' near '+q)}">📍 Search Google Maps</a>`;
+  $('#results').classList.add('on');
+}
+
+/* ZIP lookup */
+async function zipLookup(zip){
+  try{const r=await fetchT(`https://api.zippopotam.us/us/${zip}`);if(!r.ok)return null;const j=await r.json();const p=j.places&&j.places[0];
+    return p?{city:p['place name'],st:p['state abbreviation'],lat:+p.latitude,lon:+p.longitude}:null}catch(e){return null}
+}
+$('#zip').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,5)});
+
+$('#searchForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const zip=$('#zip').value.trim(),city=$('#city').value.trim();let st=$('#state').value;
+  const status=$('#status');
+  if(zip&&!/^\d{5}$/.test(zip)){status.textContent='⚠️ ZIP codes have 5 digits.';$('#zip').focus();return}
+  if(!zip&&!st){status.textContent='⚠️ Enter a ZIP code, or choose a state (a city helps too).';$('#zip').focus();return}
+  if(city&&!st&&!zip){status.textContent='⚠️ Please choose the state for that city.';$('#state').focus();return}
+  const loc={zip,city,st,lat:null,lon:null};
+  if(zip){
+    status.textContent='🔎 Looking up your ZIP code…';
+    const z=await zipLookup(zip);
+    if(z){if(!city)loc.city=z.city;if(!st||st!==z.st){loc.st=z.st;$('#state').value=z.st;if(st&&st!==z.st)loc.city=z.city}loc.lat=z.lat;loc.lon=z.lon;if(!city)$('#city').value=z.city;
+      status.textContent=`✅ Found ${loc.city}, ${loc.st}.`}
+    else if(!st){status.textContent='⚠️ We couldn\'t look up that ZIP. Add the city and state, then try again.';$('#state').focus();return}
+    else status.textContent='ℹ️ ZIP lookup is unavailable right now, so we used the city and state you entered.';
+  } else status.textContent='';
+  lastLoc=loc;store.set('loc',loc);renderSources(loc);
+  if(loc.lat&&map)map.setView([loc.lat,loc.lon],11);
+  $('#results').scrollIntoView({block:'start'});
+});
+
+$('#locBtn').addEventListener('click',()=>{
+  const status=$('#status');
+  if(!navigator.geolocation){status.textContent='⚠️ Location isn\'t available in this browser. Type your ZIP instead.';return}
+  status.textContent='📍 Finding you…';
+  navigator.geolocation.getCurrentPosition(async p=>{
+    try{const r=await fetchT(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=14&lat=${p.coords.latitude}&lon=${p.coords.longitude}`);const j=await r.json();const a=j.address||{};
+      $('#zip').value=(a.postcode||'').slice(0,5);$('#city').value=a.city||a.town||a.village||a.hamlet||'';
+      const code=(a['ISO3166-2-lvl4']||'').split('-')[1];if(code)$('#state').value=code;
+      status.textContent='✅ Got it! Press "Find sales".'}catch(e){status.textContent='⚠️ We found your position but couldn\'t name the area. Type your ZIP instead.'}
+  },()=>{status.textContent='⚠️ Location permission was blocked. Type your ZIP instead.'},{timeout:10000});
+});
+
+if(lastLoc){$('#zip').value=lastLoc.zip||'';$('#city').value=lastLoc.city||'';$('#state').value=lastLoc.st||'';renderSources(lastLoc)}
+
+/* ---------- Trail ---------- */
+const TYPE_EM={garage:'🚗',yard:'🌳',estate:'🏺',moving:'📦',community:'🏘️',church:'⛪'};
+const TYPE_NAME={garage:'Garage sale',yard:'Yard sale',estate:'Estate sale',moving:'Moving sale',community:'Community sale',church:'Church or charity sale'};
+let sales=store.get('sales',[]);
+const save=()=>store.set('sales',sales);
+const pad=n=>String(n).padStart(2,'0');
+const todayStr=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const at=(d,t)=>{if(!d)return null;const[y,m,dd]=d.split('-').map(Number);const[h,mi]=(t||'00:00').split(':').map(Number);return new Date(y,m-1,dd,h,mi)};
+const fmtTime=t=>{if(!t)return'';const[h,m]=t.split(':').map(Number);return `${(h%12)||12}:${pad(m)} ${h<12?'a.m.':'p.m.'}`};
+const fmtDate=d=>d?at(d).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}):'Date not set';
+$('#sDate').value=todayStr();
+
+function countdown(s){
+  const o=at(s.date,s.start),c=at(s.date,s.end||'23:59'),n=new Date();
+  if(!o)return '';
+  if(n>=o&&n<=c)return '<span class="cd live">🟢 Open now</span>';
+  if(n>c)return '<span class="cd">🏁 Ended</span>';
+  const mins=Math.round((o-n)/6e4);
+  if(mins<60)return `<span class="cd">⏳ Opens in ${mins} min</span>`;
+  if(mins<1440)return `<span class="cd">⏳ Opens in ${Math.floor(mins/60)} h ${mins%60} min</span>`;
+  const days=Math.round((at(s.date)-at(todayStr()))/864e5);
+  return `<span class="cd">📅 In ${days} day${days===1?'':'s'}</span>`;
+}
+const gDir=a=>`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(a)}`;
+const aDir=a=>`https://maps.apple.com/?daddr=${encodeURIComponent(a)}`;
+const gCal=s=>{const o=at(s.date,s.start),c=at(s.date,s.end||s.start);if(!o)return null;
+  const f=d=>`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+  let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
+  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent((TYPE_EM[s.type]||'')+' '+s.name)}&dates=${f(o)}/${f(c>o?c:new Date(o.getTime()+36e5))}&location=${encodeURIComponent(s.addr)}&details=${encodeURIComponent((s.notes||'')+(s.link?'\n'+s.link:''))}${tz?'&ctz='+encodeURIComponent(tz):''}`};
+const safeLink=u=>/^https?:\/\//i.test(u||'')?u:'';
+
+function renderList(){
+  const L=$('#list');
+  if(!sales.length){L.innerHTML=`<div class="empty"><p style="font-size:36px;margin:0">🧺</p><p><b>Your trail is empty.</b><br>Find a sale on a listing site, then add it above.</p><button type="button" class="ghost" id="demo">✨ Try a demo trail</button></div>`;
+    $('#demo').addEventListener('click',loadDemo)}
+  else L.innerHTML=sales.map((s,i)=>{const cal=gCal(s);const link=safeLink(s.link);return `<article class="sale${s.done?' done':''}">
+    <span class="num">${i+1}</span>
+    <h3>${TYPE_EM[s.type]||'🏷️'} ${esc(s.name)}${s.demo?' <span class="badge">Demo</span>':''}</h3>
+    <div class="when">${esc(fmtDate(s.date))}${s.start?' · '+esc(fmtTime(s.start)):''}${s.end?'–'+esc(fmtTime(s.end)):''} ${countdown(s)}</div>
+    <div>${esc(s.addr)}</div>
+    ${s.notes?`<div class="muted">💎 ${esc(s.notes)}</div>`:''}
+    <div class="row">
+      <a class="btn teal" href="${esc(gDir(s.addr))}" target="_blank" rel="noopener">🧭 Google Maps</a>
+      <a class="btn ghost" href="${esc(aDir(s.addr))}" target="_blank" rel="noopener">🍎 Apple Maps</a>
+      ${cal?`<a class="btn ghost" href="${esc(cal)}" target="_blank" rel="noopener">📅 Calendar</a>`:''}
+      ${link?`<a class="btn ghost" href="${esc(link)}" target="_blank" rel="noopener">🔗 Listing</a>`:''}
+      <button type="button" class="ghost" data-act="done" data-i="${i}" aria-pressed="${!!s.done}">${s.done?'↩️ Undo':'✅ Visited'}</button>
+      <button type="button" class="ghost" data-act="del" data-i="${i}" aria-label="Remove ${esc(s.name)}">🗑️</button>
+    </div></article>`}).join('');
+  const addrs=sales.filter(s=>!s.done).map(s=>s.addr);
+  const r=$('#routeAll');
+  if(addrs.length){const dest=addrs[addrs.length-1],way=addrs.slice(0,-1).slice(0,9);
+    r.href=`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest)}${way.length?'&waypoints='+encodeURIComponent(way.join('|')):''}`;r.removeAttribute('aria-disabled');r.style.opacity=1}
+  else{r.href='#trail';r.setAttribute('aria-disabled','true');r.style.opacity=.5}
+  drawPins();
+}
+$('#routeAll').addEventListener('click',e=>{if(e.currentTarget.getAttribute('aria-disabled')==='true'){e.preventDefault();toast('Add a sale to build a route 🚙')}else if(sales.filter(s=>!s.done).length>10)toast('Google Maps fits 10 stops, so we included the first 10.')});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;const i=+b.dataset.i;
+  if(b.dataset.act==='del'){const gone=sales.splice(i,1)[0];save();renderList();toast(`Removed "${gone.name}"`)}
+  else{sales[i].done=!sales[i].done;save();renderList()}});
+
+$('#addForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const addr=$('#sAddr').value.trim();
+  if(addr.length<6){$('#addMsg').textContent='⚠️ Please enter the street address.';$('#sAddr').focus();return}
+  const st=$('#sStart').value,en=$('#sEnd').value;
+  if(st&&en&&en<=st){$('#addMsg').textContent='⚠️ Closing time should be after opening time.';$('#sEnd').focus();return}
+  const type=$('#sType').value;
+  const s={id:Date.now(),name:$('#sName').value.trim()||TYPE_NAME[type],type,addr,date:$('#sDate').value,start:st,end:en,notes:$('#sNotes').value.trim(),link:$('#sLink').value.trim(),done:false,lat:null,lon:null};
+  sales=sales.filter(x=>!x.demo);sales.push(s);save();renderList();geocodeAll();
+  ['#sName','#sAddr','#sNotes','#sLink'].forEach(k=>$(k).value='');
+  $('#addMsg').textContent='';toast(`📌 Added "${s.name}" to your trail`);
+});
+
+function loadDemo(){
+  const d=todayStr();
+  sales=[
+    {id:1,demo:true,name:'Capitol Park neighborhood yard sale',type:'community',addr:'Capitol Park, Sacramento, CA',date:d,start:'08:00',end:'13:00',notes:'Toys, books and kids\' bikes',done:false,lat:38.5763,lon:-121.4918},
+    {id:2,demo:true,name:'McKinley Park estate sale',type:'estate',addr:'McKinley Park, Sacramento, CA',date:d,start:'09:00',end:'15:00',notes:'Mid-century furniture, vinyl records',done:false,lat:38.5786,lon:-121.4643},
+    {id:3,demo:true,name:'Land Park moving sale',type:'moving',addr:'William Land Park, Sacramento, CA',date:d,start:'10:00',end:'14:00',notes:'Garden tools and a play kitchen',done:false,lat:38.5413,lon:-121.4988}];
+  save();renderList();toast('✨ Demo trail loaded. Add a real sale to replace it.');
+}
+
+$('#sortTime').addEventListener('click',()=>{sales.sort((a,b)=>((a.date||'9')+(a.start||'')).localeCompare((b.date||'9')+(b.start||'')));save();renderList();toast('⏰ Sorted by opening time')});
+const hav=(a,b)=>{const R=3958.8,r=x=>x*Math.PI/180,dl=r(b.lat-a.lat),dn=r(b.lon-a.lon);const h=Math.sin(dl/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+$('#sortNear').addEventListener('click',()=>{
+  const known=sales.filter(s=>s.lat!=null),unknown=sales.filter(s=>s.lat==null);
+  if(known.length<2){toast('📏 We need map pins for at least two sales first.');return}
+  let cur=lastLoc&&lastLoc.lat?{lat:lastLoc.lat,lon:lastLoc.lon}:known[0];const out=[];const pool=[...known];
+  while(pool.length){let bi=0,bd=Infinity;pool.forEach((p,i)=>{const d=hav(cur,p);if(d<bd){bd=d;bi=i}});cur=pool.splice(bi,1)[0];out.push(cur)}
+  sales=[...out,...unknown];save();renderList();
+  let miles=0;for(let i=1;i<out.length;i++)miles+=hav(out[i-1],out[i]);
+  toast(`📏 Shortest hop order: about ${miles.toFixed(1)} miles as the crow flies`)});
+$('#copyList').addEventListener('click',async()=>{
+  if(!sales.length){toast('Nothing to copy yet');return}
+  const txt='🧭 My Treasure Trail\n'+sales.map((s,i)=>`${i+1}. ${s.name} – ${fmtDate(s.date)} ${fmtTime(s.start)}${s.end?'–'+fmtTime(s.end):''}\n   ${s.addr}${s.notes?'\n   💎 '+s.notes:''}`).join('\n');
+  try{await navigator.clipboard.writeText(txt);toast('📋 Copied! Paste it into a text or email.')}catch(e){toast('Copy was blocked by the browser.')}});
+let clearArm=0;
+$('#clearAll').addEventListener('click',e=>{
+  if(!sales.length)return;
+  if(Date.now()-clearArm>4000){clearArm=Date.now();e.currentTarget.textContent='⚠️ Tap again to clear';setTimeout(()=>$('#clearAll').textContent='🧹 Clear',4000);return}
+  sales=[];save();renderList();$('#clearAll').textContent='🧹 Clear';toast('🧹 Trail cleared')});
+
+/* ---------- Map ---------- */
+let map=null,layer=null;
+const mapMsg=m=>{const b=$('#mapMsg');b.textContent=m;b.classList.toggle('on',!!m)};
+try{
+  if(!window.L)throw new Error('no leaflet');
+  map=L.map('map',{scrollWheelZoom:false}).setView(lastLoc&&lastLoc.lat?[lastLoc.lat,lastLoc.lon]:[39.5,-98.35],lastLoc&&lastLoc.lat?11:4);
+  let tileErr=0,tileOk=0;
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'})
+    .on('tileerror',()=>{if(++tileErr>3&&!tileOk)mapMsg('🗺️ Map tiles can\'t load here. Your trail, directions and route buttons still work, and the full map appears when the app is hosted on its own website.')})
+    .on('tileload',()=>{tileOk++;if(tileOk===1)mapMsg('')}).addTo(map);
+  layer=L.layerGroup().addTo(map);
+}catch(e){mapMsg('🗺️ The map couldn\'t load. Your trail, directions and route buttons still work.')}
+
+function drawPins(){
+  if(!map)return;layer.clearLayers();const pts=[];
+  sales.forEach((s,i)=>{if(s.lat==null)return;pts.push([s.lat,s.lon]);
+    L.marker([s.lat,s.lon],{icon:L.divIcon({className:'',html:`<div class="pin">${s.done?'✅':(TYPE_EM[s.type]||'📍')}<b>${i+1}</b></div>`,iconSize:[30,40],iconAnchor:[15,34]}),title:s.name})
+     .bindPopup(`<b>${esc(s.name)}</b><br>${esc(s.addr)}<br><a href="${esc(gDir(s.addr))}" target="_blank" rel="noopener">🧭 Directions</a>`).addTo(layer)});
+  if(pts.length===1)map.setView(pts[0],13);else if(pts.length>1)map.fitBounds(pts,{padding:[40,40],maxZoom:14});
+}
+let geoBusy=false;
+async function geocodeAll(){
+  if(geoBusy)return;geoBusy=true;
+  for(const s of sales){if(s.lat!=null||s.geoFail)continue;
+    try{const r=await fetchT(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=us&q=${encodeURIComponent(s.addr)}`);const j=await r.json();
+      if(j[0]){s.lat=+j[0].lat;s.lon=+j[0].lon}else{s.geoFail=true;toast(`📍 Couldn't pin "${s.name}". Check the address; directions still work.`)}}
+    catch(e){/* lookup unreachable; retry on a later visit */}
+    save();await new Promise(r=>setTimeout(r,1100));}
+  geoBusy=false;renderList();
+}
+renderList();geocodeAll();
+setInterval(()=>{if(sales.length&&!document.hidden)renderList()},60000);
+
+/* ---------- Hero scene: tap items to buy them ---------- */
+let soldN=0,soldSum=0;
+const soldMsg=()=>{$('#soldMsg').textContent=soldN?`🛍️ ${soldN} sold · $${soldSum} in the cash box!`:'🛒 Tap an item to buy it!';$('#restock').hidden=!soldN};
+function buy(g){
+  const t=g.querySelector('.tag text'),p=+g.dataset.price.slice(1),on=!g.classList.contains('sold');
+  g.classList.toggle('sold',on);g.setAttribute('aria-pressed',String(on));t.textContent=on?'SOLD':g.dataset.price;
+  soldN+=on?1:-1;soldSum+=on?p:-p;soldMsg();
+  if(on&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const b=g.getBBox(),m=g.transform.baseVal.consolidate().matrix;
+    const tx=document.createElementNS('http://www.w3.org/2000/svg','text');tx.setAttribute('class','pop');tx.setAttribute('x',m.e+b.x+b.width/2);tx.setAttribute('y',m.f+b.y-4);tx.setAttribute('text-anchor','middle');tx.textContent='+'+g.dataset.price;
+    $('#pops').appendChild(tx);setTimeout(()=>tx.remove(),1200)}
+  if(on&&soldN===document.querySelectorAll('.item').length)party();
+}
+document.querySelectorAll('.item').forEach(g=>{g.addEventListener('click',()=>buy(g));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();buy(g)}})});
+$('#restock').addEventListener('click',()=>{document.querySelectorAll('.item.sold').forEach(buy)});
+
+/* ---------- Bingo ---------- */
+const ITEMS=[['🧸','Teddy bear'],['📚','Box of books'],['🚲','Bicycle'],['🪴','Plant'],['🎸','Guitar'],['🧩','Puzzle'],['☕','Mug'],['🕰️','Old clock'],['🎲','Board game'],['👒','Funny hat'],['🖼️','Painting'],['💿','Record'],['🧵','Sewing kit'],['🛼','Roller skates'],['🪑','Rocking chair'],['🏺','Fancy vase'],['🔦','Flashlight'],['🧺','Basket'],['🎮','Video game'],['🪞','Mirror'],['📻','Radio'],['🍳','Frying pan'],['🧤','Gloves'],['🐶','Friendly dog'],['🏈','Ball'],['📷','Camera'],['🕯️','Candle'],['🧳','Suitcase'],['🦆','Duck décor'],['💡','Lamp'],['🪁','Kite'],['🎨','Art supplies']];
+let card=store.get('bingo',null);
+const newCard=()=>{const pick=[...ITEMS].sort(()=>Math.random()-.5).slice(0,24);pick.splice(12,0,['⭐','Free space']);card={cells:pick,on:Array(25).fill(false).map((_,i)=>i===12)};store.set('bingo',card);drawBingo()};
+const LINES=[];for(let i=0;i<5;i++){LINES.push([0,1,2,3,4].map(j=>i*5+j));LINES.push([0,1,2,3,4].map(j=>j*5+i))}LINES.push([0,6,12,18,24],[4,8,12,16,20]);
+let won=false;
+function drawBingo(){
+  $('#bingo').innerHTML=card.cells.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="${card.on[i]}" aria-label="${esc(c[1])}"><span aria-hidden="true">${c[0]}</span>${esc(c[1])}</button>`).join('');
+  const n=LINES.filter(l=>l.every(i=>card.on[i])).length;
+  $('#win').textContent=n?`🎉 BINGO! ${n>1?n+' lines!':'You did it!'}`:'';
+  if(n&&!won)party();won=n>0;
+}
+$('#bingo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(i===12)return;card.on[i]=!card.on[i];store.set('bingo',card);drawBingo()});
+$('#newCard').addEventListener('click',()=>{won=false;newCard()});
+function party(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const em=['🎉','⭐','🎈','🛍️','🏷️','✨'];
+  for(let i=0;i<28;i++){const s=document.createElement('span');s.className='confetti';s.textContent=em[i%em.length];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3400)}}
+if(card&&card.cells&&card.cells.length===25){won=LINES.some(l=>l.every(i=>card.on[i]));drawBingo()}else newCard();
+
+/* ---------- Budget ---------- */
+let finds=store.get('finds',[]);
+const money=n=>'$'+(Math.round(n*100)/100).toFixed(2);
+$('#budget').value=store.get('budget',60);
+function drawBudget(){
+  const b=Math.max(0,parseFloat($('#budget').value)||0),spent=finds.reduce((a,f)=>a+f.p,0),left=b-spent;
+  $('#left').textContent=left>=0?`${money(left)} left`:`${money(-left)} over budget`;
+  $('#left').style.color=left>=0?'var(--ok)':'var(--btn)';
+  $('#meter').classList.toggle('over',left<0);$('#meter i').style.width=(b?Math.min(100,spent/b*100):spent?100:0)+'%';
+  $('#finds').innerHTML=finds.length?finds.map((f,i)=>`<li><span>🛍️ ${esc(f.n)}</span><b>${money(f.p)}</b><button type="button" class="ghost" data-i="${i}" aria-label="Remove ${esc(f.n)}">✕</button></li>`).join('')+`<li><span><b>Total spent</b></span><b>${money(spent)}</b></li>`:'<li class="muted">No finds yet. Happy hunting!</li>';
+}
+$('#budget').addEventListener('input',()=>{store.set('budget',parseFloat($('#budget').value)||0);drawBudget()});
+$('#findForm').addEventListener('submit',e=>{e.preventDefault();const n=$('#fName').value.trim(),p=parseFloat($('#fPrice').value);
+  if(!n||!(p>=0)){toast('Add a name and a price for your find');return}
+  finds.push({n,p});store.set('finds',finds);$('#fName').value='';$('#fPrice').value='';$('#fName').focus();drawBudget()});
+$('#finds').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;finds.splice(+b.dataset.i,1);store.set('finds',finds);drawBudget()});
+drawBudget();
+
+/* ---------- Checklist ---------- */
+const CHECK=['💵 Small bills and coins','🛍️ Reusable bags','📏 Tape measure','📱 Charged phone','💧 Water and snacks','🧴 Sunscreen or umbrella','🧻 Wipes or hand sanitizer','🚙 Room in the car','📝 Wish list and room sizes','🔋 Batteries to test gadgets'];
+let checked=store.get('checks',[]);
+function drawChecks(){
+  $('#checks').innerHTML=CHECK.map((c,i)=>`<li><label><input type="checkbox" data-i="${i}" ${checked.includes(i)?'checked':''}> ${c}</label></li>`).join('');
+  $('#checkCount').textContent=checked.length===CHECK.length?'🎒 All packed. Let\'s go!':`${checked.length} of ${CHECK.length} packed`;
+}
+$('#checks').addEventListener('change',e=>{const i=+e.target.dataset.i;checked=e.target.checked?[...new Set([...checked,i])]:checked.filter(x=>x!==i);store.set('checks',checked);drawChecks()});
+drawChecks();
+try{if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}catch(e){}
+}
+</script>
+</body>
+</html>

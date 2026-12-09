@@ -1,0 +1,115 @@
+name: Bug report
+description: Something in Treasure Trail is broken, wrong or hard to use.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a problem! The more detail you give, the faster it can be fixed.
+
+        **Security problem?** Please don't report it here. Follow the [security policy](https://github.com/KabobSaget/treasure-trail/security/policy) to report it privately.
+        **A listing-site button opens the wrong page?** Use the [listing link problem form](https://github.com/KabobSaget/treasure-trail/issues/new?template=listing_link.yml) instead.
+        **A posted sale looks like a scam or breaks the rules?** Use the 🚩 button on the listing, and please don't share the seller's address here.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the problem in a sentence or two.
+      placeholder: The map stays blank after I search for my ZIP code.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: How can someone else see the same problem?
+      placeholder: |
+        1. Open treasuretrail.pixelpeaktools.com
+        2. Enter ZIP code 95814 and press Find sales
+        3. Scroll to My Sale Trail
+        4. The map is gray and shows no pins
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+      placeholder: The map should show Sacramento with my saved sales pinned.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of Treasure Trail?
+      multiple: true
+      options:
+        - Search (ZIP code, city, Use my location)
+        - Sales posted on Treasure Trail
+        - Post a sale or the seller link
+        - My Sale Trail, map or directions
+        - Fun Zone (bingo, budget, checklist)
+        - Installing the app or using it offline
+        - Contact page or comments
+        - Layout, text or design
+        - Something else
+    validations:
+      required: true
+
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      options:
+        - Windows computer
+        - Mac
+        - Linux computer
+        - Chromebook
+        - Android phone or tablet
+        - iPhone
+        - iPad
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      description: You can usually find this in your browser's About or Help menu.
+      placeholder: Chrome 131, Safari 18, Firefox 133…
+    validations:
+      required: true
+
+  - type: dropdown
+    id: installed
+    attributes:
+      label: Are you using the installed app?
+      options:
+        - No, in a browser tab
+        - Yes, installed on my phone or tablet
+        - Yes, installed on my computer
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or error messages
+      description: |
+        Drag images into this box to attach them. If you can, also paste any red error lines from your browser's developer console (press F12 on a computer, then open the Console tab). Please blur or crop out home addresses.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched the existing issues and this hasn't been reported yet.
+          required: true
+        - label: This is not a security vulnerability.
+          required: true

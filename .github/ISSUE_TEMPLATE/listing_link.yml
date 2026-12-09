@@ -1,0 +1,68 @@
+name: Listing link problem
+description: A listing-site button opens the wrong page, a city or ZIP code isn't found, or you know a free source we should add.
+title: "[Listings]: "
+labels: ["listings"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Treasure Trail opens each listing site's own page for your area. Those sites sometimes change their web addresses, so these reports help a lot.
+
+        Treasure Trail can only show listings from other sites when their terms allow it, so please don't suggest copying listings from a site that forbids it.
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem is it?
+      options:
+        - A listing-site button opens the wrong page or an error
+        - My ZIP code or city isn't found
+        - Posted sales don't show up near me
+        - I know a free source of sales we could add
+    validations:
+      required: true
+
+  - type: dropdown
+    id: site
+    attributes:
+      label: Which site or button?
+      options:
+        - EstateSales.NET
+        - Gsalr
+        - Yard Sale Search
+        - Garage Sale Finder
+        - Craigslist
+        - Sale-day forecast
+        - Search Google Maps
+        - Posted on Treasure Trail
+        - Not about a specific site
+    validations:
+      required: true
+
+  - type: input
+    id: search
+    attributes:
+      label: What did you search for?
+      description: The ZIP code, or the city and state, you entered.
+      placeholder: 95814, or Sacramento, CA
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened, and what did you expect?
+      description: Paste the address of the page that opened, and the right one if you know it. For a new source, include a link and anything you know about its terms of use.
+      placeholder: |
+        The Gsalr button opened a "Page Not Found" page: https://gsalr.com/garage-sales-…
+        The right page seems to be: https://gsalr.com/…
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshot or anything else
+      description: Drag a screenshot into this box if you have one.
+    validations:
+      required: false

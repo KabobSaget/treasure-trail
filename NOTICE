@@ -1,0 +1,22 @@
+Treasure Trail
+Copyright 2026 KabobSaget (Pixel Peak Tools)
+
+This product is licensed under the Apache License, Version 2.0.
+See the LICENSE file for the full license text.
+
+Treasure Trail does not include third-party code or data in this repository.
+While it runs, it loads the following from their own servers, each under its
+own terms:
+
+- The Leaflet map library (BSD 2-Clause License), from cdnjs.
+- Map tiles and address lookups from OpenStreetMap and its Nominatim service
+  (map data © OpenStreetMap contributors, Open Database License).
+- ZIP code lookups from Zippopotam.us.
+- The Fredoka and Nunito fonts from Google Fonts (SIL Open Font License 1.1).
+- The "I am human" check by Cloudflare Turnstile.
+- The comments section by giscus (MIT License) and contact-form delivery by
+  FormSubmit.
+
+Sales marked "Posted on Treasure Trail" are shared by the people who host them.
+Treasure Trail links to independent listing sites (EstateSales.NET, Gsalr, Yard
+Sale Search, Garage Sale Finder and Craigslist) and does not copy their listings.

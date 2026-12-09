@@ -1,0 +1,23 @@
+name: Check site
+
+# Makes sure every page's security policy matches its inline scripts,
+# so a script edit can't silently break the live site.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check security policies are up to date
+        run: python3 tools/update-csp.py --check
+      - name: Check the API code parses
+        run: cp worker/main.js "$RUNNER_TEMP/main.mjs" && node --check "$RUNNER_TEMP/main.mjs"

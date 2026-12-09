@@ -2,7 +2,7 @@
    Pages are fetched fresh when online (so updates show at once) and kept for offline use.
    Icons, fonts and the pinned Leaflet library are cached after their first use.
    Map tiles, address lookups and posted sales are never cached: they always come live. */
-const CACHE = 'treasure-trail-v2';
+const CACHE = 'treasure-trail-v3';
 const SHELL = ['./', './index.html', './contact.html', './post.html', './manage.html', './privacy.html', './site.css', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon.svg', './icons/pixelpeak-tools.svg'];
 const LIBS = /^https:\/\/(cdnjs\.cloudflare\.com|fonts\.(googleapis|gstatic)\.com)\//;
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));

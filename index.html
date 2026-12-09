@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-kaH4sMQltLN4DFWe21x90I/eQHjq8S6+pn6zWI/n6aY=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://treasuretrail-api.pixelpeaktools.com https://api.zippopotam.us https://nominatim.openstreetmap.org https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MEJORBWwWAOC4a3LSd6CniHyF7yFMJLsoSEnO1DiVRc=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://treasuretrail-api.pixelpeaktools.com https://api.zippopotam.us https://nominatim.openstreetmap.org https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Treasure Trail – Estate &amp; Garage Sale Finder</title>
 <meta name="description" content="Find estate sales, garage sales and yard sales near you, plan a route, and make sale day fun for the whole family.">
@@ -39,6 +39,7 @@
 :root[data-theme=dark]{--pat:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20240%22%20fill%3D%22none%22%20stroke%3D%22%23ffd23f%22%20stroke-opacity%3D%22.10%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cg%20transform%3D%22rotate%28-16%2050%2050%29%22%3E%3Cpath%20d%3D%22M22%2038h40l12%2012-12%2012H22z%22%20fill%3D%22%23ffffff05%22%2F%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%2250%22%20r%3D%223%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate%2812%20170%20160%29%22%3E%3Cpath%20d%3D%22M140%20150h36l11%2011-11%2011h-36z%22%20fill%3D%22%23ffffff05%22%2F%3E%3Ccircle%20cx%3D%22178%22%20cy%3D%22161%22%20r%3D%223%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M180%2040l4%209%2010%201-7%207%202%2010-9-5-9%205%202-10-7-7%2010-1z%22%2F%3E%3Cpath%20d%3D%22M40%20170q10-12%2020%200t20%200%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2296%22%20r%3D%225%22%2F%3E%3Cpath%20d%3D%22M100%20220h24M112%20208v24%22%2F%3E%3C%2Fsvg%3E")}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-padding-top:80px;scroll-behavior:smooth}
 body{margin:0;background:var(--pat) 0 0/240px 240px,radial-gradient(var(--dot) 1.6px,transparent 1.8px) 0 0/22px 22px,var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0 0 .4em;text-wrap:balance}
@@ -65,7 +66,7 @@ label{font-weight:700;font-size:14px;display:block;margin-bottom:4px}
 .nav{display:flex;flex-wrap:wrap;gap:4px}.nav a{color:var(--on);text-decoration:none;padding:8px 10px;border-radius:10px;font-weight:700;font-size:15px}
 .nav a:hover{background:#ffffff2e}.nav a:focus-visible{outline-color:var(--on)}
 .bunting{display:block;width:100%;height:26px;background:var(--btn)}
-@media(max-width:600px){.nav a{padding:6px 8px;font-size:14px}}
+@media(max-width:600px){.nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{padding:6px 8px;font-size:14px;flex:none}}
 </style>
 <header class="top">
   <div class="wrap">
@@ -237,7 +238,7 @@ label{font-weight:700;font-size:14px;display:block;margin-bottom:4px}
 <section class="band" id="trail" style="background:var(--panel);border-block:2px solid var(--line)">
   <div class="wrap">
     <h2>My Sale Trail 🗺️</h2>
-    <p class="muted" style="max-width:70ch">Copy the sales you like from the listing sites into your trail. We'll pin them on the map, count down to opening time, and build turn-by-turn directions. Your trail stays in this browser only.</p>
+    <p class="muted" style="max-width:70ch">Add posted sales with one tap, or copy ones you find on listing sites into the form. We'll pin them on the map, count down to opening time, and build turn-by-turn directions. Your trail stays in this browser only.</p>
     <div class="trail">
       <div>
         <details class="panel" id="addBox" open>
@@ -320,7 +321,7 @@ label{font-weight:700;font-size:14px;display:block;margin-bottom:4px}
           <ul class="finds" id="finds"></ul>
         </div>
         <div class="panel">
-          <h3>🎒 Sale-Day Checklist</h3>
+          <h3>🎒 Sale-day checklist</h3>
           <ul class="checks" id="checks"></ul>
           <p class="muted" id="checkCount" style="margin:6px 0 0"></p>
         </div>
@@ -348,13 +349,13 @@ label{font-weight:700;font-size:14px;display:block;margin-bottom:4px}
         <li>Bring a tape measure and a plan for moving furniture the same day.</li>
         <li>Never handle fragile items roughly or move "Sold" tags.</li></ul></div>
       <div class="panel"><h3>🛡️ Safety first</h3><ul>
-        <li>Check used cribs, car seats, strollers and toys on the <a href="https://www.cpsc.gov/Recalls" target="_blank" rel="noopener">CPSC recall list</a> and car seats with <a href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener">NHTSA recalls</a>.</li>
+        <li>Check used cribs, strollers and toys on the <a href="https://www.cpsc.gov/Recalls" target="_blank" rel="noopener">CPSC recall list</a>, and car seats on <a href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener">NHTSA's recall site</a>.</li>
         <li>Shop with a buddy, stay outside the home unless it's a staffed estate sale, and keep kids close.</li>
         <li>Never pay a "deposit" by gift card, wire or crypto. That's a common scam (see <a href="https://consumer.ftc.gov/" target="_blank" rel="noopener">FTC consumer advice</a>).</li>
         <li>Be wary of listings with no address, pushy payment requests, or prices that seem too good to be true.</li></ul></div>
       <div class="panel"><h3>🧺 Hosting your own sale?</h3><ul>
         <li>Check your city's rules: some require a free permit or limit signs.</li>
-        <li>Post your listing on two or three of the sites above at least three days ahead.</li>
+        <li>Post it free on <a href="post.html">Treasure Trail</a>, and on one or two of the listing sites above, at least three days ahead.</li>
         <li>Price everything with tags, and group items by theme.</li>
         <li>Plan where leftovers go: a donation pickup makes cleanup easy.</li></ul></div>
     </div>
@@ -364,8 +365,8 @@ label{font-weight:700;font-size:14px;display:block;margin-bottom:4px}
 <style>
 footer{background:#2b2340;color:#fff2d6;padding:28px max(5vw,16px);font-size:14px}
 footer a{color:#ffd23f}.ppt{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.ppt img{width:18px;height:18px;border-radius:4px}footer p{max-width:90ch;margin:0 auto 8px;text-align:center}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(140%);background:#2b2340;color:#fff;padding:12px 18px;border-radius:14px;z-index:4000;font-weight:700;max-width:92vw;transition:transform .25s;box-shadow:0 6px 18px #0004}
-.toast.on{transform:translateX(-50%) translateY(0)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(140%);visibility:hidden;opacity:0;background:#2b2340;color:#fff;padding:12px 18px;border-radius:14px;z-index:4000;font-weight:700;max-width:92vw;transition:transform .25s,opacity .25s,visibility .25s;box-shadow:0 6px 18px #0004}
+.toast.on{transform:translateX(-50%) translateY(0);visibility:visible;opacity:1}
 </style>
 <footer>
   <p>🧭 Sales marked “Posted on Treasure Trail” are shared by their hosts. Treasure Trail also links to independent listing sites, and doesn't copy, sell or verify their listings. Always confirm dates, hours and addresses before you go.</p>
@@ -503,7 +504,7 @@ async function loadLive(l,focusId){
 }
 function liveCard(s){return `<article class="lcard" id="sale-${esc(s.id)}">
   <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><h4>${TYPE_EM[s.type]||'🏷️'} ${esc(s.title)}</h4>${s.miles!=null?`<span class="dist">${esc(s.miles)} mi</span>`:''}</div>
-  <div class="when">${esc(fmtRange(s))} · ${esc(fmtTime(s.start_time))}–${esc(fmtTime(s.end_time))} ${countdown({date:s.start_date,start:s.start_time,end:s.end_time})}</div>
+  <div class="when">${esc(fmtRange(s))} · ${esc(fmtTime(s.start_time))}–${esc(fmtTime(s.end_time))} ${countdown({date:s.start_date,endDate:s.end_date,start:s.start_time,end:s.end_time})}</div>
   <p>${esc(fullAddr(s))}</p>
   ${s.items?`<p class="muted">💎 ${esc(s.items)}</p>`:''}${s.description?`<p>${esc(s.description)}</p>`:''}
   <div class="row"><button type="button" class="teal" data-live="add" data-id="${esc(s.id)}">➕ Add to my trail</button>
@@ -522,7 +523,7 @@ $('#liveList').addEventListener('click',async e=>{
   if(b.dataset.live==='add'){
     if(sales.some(x=>x.liveId===s.id)){toast('That sale is already on your trail');return}
     sales=sales.filter(x=>!x.demo);
-    sales.push({id:Date.now(),liveId:s.id,name:s.title,type:s.type,addr:fullAddr(s),date:s.start_date,start:s.start_time,end:s.end_time,notes:s.items,link:`https://treasuretrail.pixelpeaktools.com/#sale-${s.id}`,done:false,lat:s.lat,lon:s.lon});
+    sales.push({id:Date.now(),liveId:s.id,name:s.title,type:s.type,addr:fullAddr(s),date:s.start_date,endDate:s.end_date,start:s.start_time,end:s.end_time,notes:s.items,link:`https://treasuretrail.pixelpeaktools.com/#sale-${s.id}`,done:false,lat:s.lat,lon:s.lon});
     save();renderList();toast(`📌 Added "${s.title}" to your trail`);
   }
   if(b.dataset.live==='report'){
@@ -550,14 +551,18 @@ const fmtDate=d=>d?at(d).toLocaleDateString(undefined,{weekday:'short',month:'sh
 $('#sDate').value=todayStr();
 
 function countdown(s){
-  const o=at(s.date,s.start),c=at(s.date,s.end||'23:59'),n=new Date();
+  // multi-day sales (endDate) open at the same hours each day
+  const last=s.endDate&&s.endDate>s.date?s.endDate:s.date,today=todayStr();
+  let d=today>s.date&&today<=last?today:s.date;
+  let o=at(d,s.start),c=at(d,s.end||'23:59');const n=new Date();
   if(!o)return '';
+  if(n>c&&d<last){const t=new Date(o.getTime()+864e5);d=`${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`;o=at(d,s.start);c=at(d,s.end||'23:59')}
   if(n>=o&&n<=c)return '<span class="cd live">🟢 Open now</span>';
   if(n>c)return '<span class="cd">🏁 Ended</span>';
   const mins=Math.round((o-n)/6e4);
   if(mins<60)return `<span class="cd">⏳ Opens in ${mins} min</span>`;
   if(mins<1440)return `<span class="cd">⏳ Opens in ${Math.floor(mins/60)} h ${mins%60} min</span>`;
-  const days=Math.round((at(s.date)-at(todayStr()))/864e5);
+  const days=Math.round((at(d)-at(today))/864e5);
   return `<span class="cd">📅 In ${days} day${days===1?'':'s'}</span>`;
 }
 const gDir=a=>`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(a)}`;
@@ -570,12 +575,12 @@ const safeLink=u=>/^https?:\/\//i.test(u||'')?u:'';
 
 function renderList(){
   const L=$('#list');
-  if(!sales.length){L.innerHTML=`<div class="empty"><p style="font-size:36px;margin:0">🧺</p><p><b>Your trail is empty.</b><br>Find a sale on a listing site, then add it above.</p><button type="button" class="ghost" id="demo">✨ Try a demo trail</button></div>`;
+  if(!sales.length){L.innerHTML=`<div class="empty"><p style="font-size:36px;margin:0">🧺</p><p><b>Your trail is empty.</b><br>Tap “Add to my trail” on a posted sale, or add one from a listing site above.</p><button type="button" class="ghost" id="demo">✨ Try a demo trail</button></div>`;
     $('#demo').addEventListener('click',loadDemo)}
   else L.innerHTML=sales.map((s,i)=>{const cal=gCal(s);const link=safeLink(s.link);return `<article class="sale${s.done?' done':''}">
     <span class="num">${i+1}</span>
     <h3>${TYPE_EM[s.type]||'🏷️'} ${esc(s.name)}${s.demo?' <span class="badge">Demo</span>':''}</h3>
-    <div class="when">${esc(fmtDate(s.date))}${s.start?' · '+esc(fmtTime(s.start)):''}${s.end?'–'+esc(fmtTime(s.end)):''} ${countdown(s)}</div>
+    <div class="when">${esc(s.endDate&&s.endDate>s.date?`${fmtDate(s.date)} – ${fmtDate(s.endDate)}`:fmtDate(s.date))}${s.start?' · '+esc(fmtTime(s.start)):''}${s.end?'–'+esc(fmtTime(s.end)):''} ${countdown(s)}</div>
     <div>${esc(s.addr)}</div>
     ${s.notes?`<div class="muted">💎 ${esc(s.notes)}</div>`:''}
     <div class="row">

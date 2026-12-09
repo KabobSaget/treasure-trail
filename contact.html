@@ -30,6 +30,7 @@
 --tag:light-dark(#ff6b35,#ff8a5b);--teal:light-dark(#0f7a70,#3fd1bf);--btn:light-dark(#c8461b,#ff8a5b);--on:light-dark(#fff,#1c1730);--sun:#ffd23f;--line:light-dark(#f0dfb3,#40365e);--chip:light-dark(#fff1c2,#3a3058);--bad:light-dark(#c0392b,#ff8a7a);--dot:light-dark(#ff6b3524,#ffffff14)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:radial-gradient(var(--dot) 1.6px,transparent 1.8px) 0 0/22px 22px,var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0 0 .4em;text-wrap:balance}
 a{color:var(--teal);font-weight:700}
@@ -92,7 +93,7 @@ footer .pp{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}foo
     <li><span class="em" aria-hidden="true">📨</span><span><b>Private message</b>Use the form for anything just for us. We usually reply within a few days.</span></li>
     <li><span class="em" aria-hidden="true">💬</span><span><b>Public comments</b>Share sale-day tips, ask questions or suggest features where everyone can see them.</span></li>
     <li><span class="em" aria-hidden="true">🔗</span><span><b>A link didn't work?</b>Tell us the ZIP code or city you searched and which listing site didn't open correctly.</span></li>
-    <li><span class="em" aria-hidden="true">🛡️</span><span><b>Spotted a scam listing?</b>Treasure Trail doesn't host listings, so please report it to the site that posted it, too.</span></li>
+    <li><span class="em" aria-hidden="true">🛡️</span><span><b>Spotted a scam listing?</b>For a sale posted on Treasure Trail, use the 🚩 button on the listing. For a listing on another site, please report it to that site.</span></li>
    </ul>
   </aside>
   <div class="panel">
@@ -101,7 +102,7 @@ footer .pp{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}foo
     <div><label for="cName">Name <span class="req">*</span></label><input id="cName" name="name" autocomplete="name" required maxlength="80" aria-describedby="eName"><span class="err" id="eName"></span></div>
     <div><label for="cEmail">Email <span class="req">*</span></label><input id="cEmail" name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="eEmail"><span class="err" id="eEmail"></span></div>
     <div class="full"><label for="cTopic">Topic</label>
-     <select id="cTopic" name="topic"><option>General question</option><option>Feedback</option><option>Feature request</option><option>A listing link didn't work</option><option>Something isn't working</option></select></div>
+     <select id="cTopic" name="topic"><option>General question</option><option>Feedback</option><option>Feature request</option><option>A listing link didn't work</option><option>A sale I posted</option><option>Something isn't working</option></select></div>
     <div class="full"><label for="cMsg">Message <span class="req">*</span></label><textarea id="cMsg" name="message" required maxlength="4000" aria-describedby="eMsg cCount"></textarea><span class="err" id="eMsg"></span><span class="count" id="cCount">0 / 4000</span></div>
     <div class="honey" aria-hidden="true"><label for="cHp">Leave this empty</label><input id="cHp" name="_honey" tabindex="-1" autocomplete="off"></div>
     <div class="formfoot"><span class="sub">Your email is only used to reply to you. Please don't include your home address.</span><button class="btn" type="submit" id="cSend">Send message</button></div>

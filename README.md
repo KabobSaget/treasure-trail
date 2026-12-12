@@ -137,4 +137,4 @@ Treasure Trail is open source under the [Apache License 2.0](LICENSE). You're fr
 
 ---
 
-<p align="center">A <a href="https://github.com/KabobSaget"><b>Pixel Peak Tools</b></a> project</p>
+<p align="center">A <a href="https://pixelpeaktools.com/"><b>Pixel Peak Tools</b></a> project</p>
